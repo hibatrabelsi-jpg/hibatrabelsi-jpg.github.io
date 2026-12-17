@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import SEO from "./SEO";
 
-export default function FormuleDetail({ titre, prix, description, inclusions, lienStripe }) {
-  const formuleId = titre.toLowerCase().replace(/\s+/g, '-');
+export default function FormuleDetail({ id: formuleId, titre, prix, description, inclusions, lienStripe }) {
   const containerStyle = {
     minHeight: "100vh",
     display: "flex",
@@ -35,7 +34,6 @@ export default function FormuleDetail({ titre, prix, description, inclusions, li
         description={description}
         keywords={`${titre}, voyage, ${prix}`}
         url={`https://hibatravelplanner.com/formule/${formuleId}`}
-        type="Product"
       />
       <div style={containerStyle}>
       <motion.div 

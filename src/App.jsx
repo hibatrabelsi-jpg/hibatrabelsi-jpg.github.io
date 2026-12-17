@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useRef, lazy, Suspense } from "react";
+import { useEffect, lazy, Suspense } from "react";
+import BackgroundVideo from "./components/BackgroundVideo";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Features from "./components/Features";
@@ -97,7 +98,7 @@ function AnimatedRoutes() {
         } />
 
         {Object.entries(detailsFormules).map(([id, info]) => (
-          <Route key={id} path={`/formule/${id}`} element={<FormuleDetail {...info} />} />
+          <Route key={id} path={`/formule/${id}`} element={<FormuleDetail id={id} {...info} />} />
         ))}
       </Routes>
     </AnimatePresence>
@@ -105,91 +106,12 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
-  const videoA = useRef(null);
-  const videoB = useRef(null);
-  const active = useRef('a');
-
-  // Détecter Safari et utiliser la vidéo appropriée
-  const isSafari = () => {
-    return /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-  };
-
-  const getVideoSrc = () => {
-    // Safari a besoin d'une version spécifique avec le bon codec
-    return isSafari() ? '/videos/desert-sunset-safari-fixed.mp4' : '/videos/desert-sunset-optimized.mp4';
-  };
-
-  const videoSrc = getVideoSrc();
-
-  useEffect(() => {
-    const a = videoA.current;
-    const b = videoB.current;
-    if (!a || !b) return;
-
-    // Les vidéos se chargent avec preload="metadata" (optimal)
-    // Les crossfades se déclenchent automatiquement via timeupdate events
-
-    const CROSSFADE = 0.5; // secondes
-    const TRIGGER = 1;
-
-    const handle = (current, next) => {
-      if (!current.duration) return;
-      if (current.currentTime < current.duration - TRIGGER) return;
-      if (active.current !== (current === a ? 'a' : 'b')) return;
-
-      active.current = current === a ? 'b' : 'a';
-      next.currentTime = 0;
-      next.style.transition = 'none';
-      next.style.opacity = '0';
-      next.play().catch(() => {
-        // Ignorer les erreurs de lecture automatique (certains navigateurs/contextes)
-      });
-
-      setTimeout(() => {
-        next.style.transition = `opacity ${CROSSFADE}s ease`;
-        current.style.transition = `opacity ${CROSSFADE}s ease`;
-        next.style.opacity = '1';
-        current.style.opacity = '0';
-      }, 50);
-    };
-
-    const onA = () => handle(a, b);
-    const onB = () => handle(b, a);
-    a.addEventListener('timeupdate', onA);
-    b.addEventListener('timeupdate', onB);
-
-    return () => {
-      a.removeEventListener('timeupdate', onA);
-      b.removeEventListener('timeupdate', onB);
-    };
-  }, []);
-
-  // Style pour les vidéos avec background placeholder pour améliorer le LCP perceptuel
-  const vStyle = {
-    position: 'fixed',
-    top: 0,
-    left: 0,
-    width: '100vw',
-    height: '100vh',
-    objectFit: 'cover',
-    zIndex: -1,
-    background: 'linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #CD853F 100%)' // Couleur sunset comme placeholder
-  };
-
   return (
     <ErrorBoundary>
       <Router>
         <ScrollToTop />
         <div style={{ position: 'relative', width: '100%' }}>
-        {/* Vidéos optimisées pour performance : preload metadata + chargement déféré */}
-        <video ref={videoA} autoPlay muted playsInline preload="metadata" webkit-playsinline style={{ ...vStyle, opacity: 1 }}>
-          {!isSafari() && <source src="/videos/desert-sunset-optimized.webm" type="video/webm" />}
-          <source src={videoSrc} type="video/mp4" />
-        </video>
-        <video ref={videoB} muted playsInline preload="metadata" webkit-playsinline style={{ ...vStyle, opacity: 0 }}>
-          {!isSafari() && <source src="/videos/desert-sunset-optimized.webm" type="video/webm" />}
-          <source src={videoSrc} type="video/mp4" />
-        </video>
+        <BackgroundVideo />
         <AnimatedRoutes />
         <Footer />
         <ChatBot />

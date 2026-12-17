@@ -1,4 +1,24 @@
+import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
+
+// Retire les balises en double dans le <head> : index.html et le HTML pré-généré
+// contiennent déjà des balises, et React ajoute celles de la page à la fin.
+// On garde la dernière occurrence de chaque meta / canonical, et le premier <title>.
+function dedupeHead() {
+  const head = document.head;
+  const keyOf = (el) =>
+    el.getAttribute("name") ? `name:${el.getAttribute("name")}`
+    : el.getAttribute("property") ? `property:${el.getAttribute("property")}`
+    : el.getAttribute("rel") === "canonical" ? "canonical" : null;
+  const seen = new Set();
+  [...head.querySelectorAll("meta, link[rel=canonical]")].reverse().forEach((el) => {
+    const k = keyOf(el);
+    if (!k) return;
+    if (seen.has(k)) el.remove();
+    else seen.add(k);
+  });
+  [...head.querySelectorAll("title")].slice(1).forEach((t) => t.remove());
+}
 
 export default function SEO({
   title = "Hiba Travel Planner — L'Évasion Redéfinie",
@@ -8,6 +28,13 @@ export default function SEO({
   url = "https://hibatravelplanner.com",
   type = "website"
 }) {
+  // Les réseaux sociaux exigent une URL d'image absolue
+  const imageUrl = image.startsWith("http") ? image : `https://hibatravelplanner.com${image}`;
+
+  useEffect(() => {
+    dedupeHead();
+  }, [title, description, url]);
+
   const schemaOrganization = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -49,14 +76,12 @@ export default function SEO({
       <title>{title}</title>
       <meta name="description" content={description} />
       <meta name="keywords" content={keywords} />
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <meta name="theme-color" content="#0a0604" />
 
       {/* Open Graph (Facebook, LinkedIn, etc.) */}
       <meta property="og:type" content={type} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={image} />
+      <meta property="og:image" content={imageUrl} />
       <meta property="og:url" content={url} />
       <meta property="og:site_name" content="Hiba Travel Planner" />
       <meta property="og:locale" content="fr_FR" />
@@ -65,7 +90,7 @@ export default function SEO({
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={image} />
+      <meta name="twitter:image" content={imageUrl} />
 
       {/* Canonical URL */}
       <link rel="canonical" href={url} />

@@ -14,7 +14,7 @@ Site professionnel de travel planning (hibatravelplanner.com), en français. One
 
 ```bash
 npm run dev      # serveur de dev Vite
-npm run build    # build de production dans dist/
+npm run build    # build de production dans dist/ + pré-rendu HTML de chaque page (scripts/prerender.mjs)
 npm run lint     # eslint .
 npm run preview  # prévisualiser le build
 ```
@@ -27,7 +27,9 @@ npm run preview  # prévisualiser le build
 
 ## Architecture
 
-- `src/App.jsx` — routes (`/`, `/business`, `/legal`, `/formule/:id`) + fond vidéo en crossfade (2 balises `<video>` alternées ; version MP4 spécifique pour Safari).
+- `src/App.jsx` — routes (`/`, `/business`, `/legal`, `/formule/:id`).
+- `src/components/BackgroundVideo.jsx` — fond vidéo : un seul `<video loop>` sur un fichier monté en boucle sans couture (`public/videos/desert-loop-*`, 1080p desktop / 720p mobile + poster). Pour changer de vidéo, refaire une boucle avec fondu intégré (ffmpeg `xfade`), ne pas revenir au double lecteur.
+- `scripts/prerender.mjs` — après `vite build`, ouvre chaque URL de `public/sitemap.xml` dans Chrome headless et écrit `dist/<route>.html`, pour que GitHub Pages réponde 200 (et non 404) à Google. **Toute route absente du sitemap n'est pas pré-rendue.**
 - `src/components/` — un fichier par section/page. Chaque page a son composant `<SEO>` (title, description, keywords, url).
 - `src/constants/formules.js` — **source unique de vérité** pour les formules (titres, prix, inclusions, liens de paiement Stripe). Toute modification de prix/contenu de formule se fait ici, pas dans les composants.
 - `src/constants/theme.js` — design tokens (couleurs de marque : beige `#f6decd` / `#e5b181`, effets glass).
