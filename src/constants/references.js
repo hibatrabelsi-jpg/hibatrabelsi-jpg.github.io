@@ -14,6 +14,9 @@ export const PRO_REFERENCES = [
       "Disponible pendant tout le séjour",
     ],
     quote: { text: "On ne se sent jamais abandonnée, et ça change tout.", author: "Mariama T., avis Google" },
+    photos: [
+      { src: "/images/references/suisse-planning-groupe.jpg", alt: "Extrait du planning remis au groupe : journée au lac d'Oeschinen, heure par heure", caption: "Extrait du planning remis au groupe", w: 800, h: 510 },
+    ],
   },
   {
     tag: "CSE · MARSEILLE → BRUXELLES",
@@ -24,6 +27,12 @@ export const PRO_REFERENCES = [
       "Trois hôtels visités sur place, deux testés en y dormant",
       "Contrats d'hôtel relus : une clause qui rendait l'organisatrice garante des impayés du groupe a été retirée",
     ],
+    photos: [
+      { src: "/images/references/bruxelles-restaurant-verriere.jpg", alt: "Restaurant sous verrière d'un hôtel visité à Bruxelles", caption: "Restaurant d'un hôtel visité, pour le dîner de groupe", w: 800, h: 600 },
+      { src: "/images/references/bruxelles-salle-reunion.jpg", alt: "Salle de réunion d'un hôtel visité à Bruxelles", caption: "Salle de réunion", w: 800, h: 600 },
+      { src: "/images/references/bruxelles-chambre-testee.jpg", alt: "Chambre d'hôtel testée en y dormant à Bruxelles", caption: "Chambre testée", w: 800, h: 600 },
+      { src: "/images/references/bruxelles-hall-hotel.jpg", alt: "Hall d'accueil d'un hôtel visité à Bruxelles", caption: "Hall d'accueil", w: 800, h: 600 },
+    ],
   },
   {
     tag: "WORLD TRAVEL MARKET · LONDRES",
@@ -32,6 +41,10 @@ export const PRO_REFERENCES = [
     points: [
       "Chaque partenaire vérifié : registre officiel, assurance, fonds de garantie, avis clients",
       "Seule une poignée retenue avant de leur confier un groupe",
+    ],
+    photos: [
+      { src: "/images/references/wtm-badge-acheteuse.jpg", alt: "Badge acheteuse de Hiba Trabelsi au World Travel Market de Londres", caption: "Badge acheteuse au WTM", w: 800, h: 600 },
+      { src: "/images/references/wtm-allee-stands.jpg", alt: "Allée de stands d'offices de tourisme au World Travel Market", caption: "Rendez-vous sur les stands", w: 800, h: 600 },
     ],
   },
 ];

@@ -14,6 +14,34 @@ const glass = {
 const h2Style = { fontFamily: "serif", fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)", fontWeight: 300, marginBottom: "30px", textShadow: "2px 4px 15px rgba(0, 0, 0, 0.9)" };
 const grid = (min) => ({ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))`, gap: "20px" });
 
+// Photos réelles du projet : la première en grand, les autres en vignettes.
+function RefPhotos({ photos }) {
+  const [main, ...rest] = photos;
+  const img = { width: "100%", height: "100%", objectFit: "cover", display: "block", borderRadius: "16px" };
+  return (
+    <div style={{ display: "grid", gap: "8px", margin: "-5px -5px 4px" }}>
+      <figure style={{ margin: 0 }}>
+        <div style={{ aspectRatio: `${main.w} / ${main.h}`, overflow: "hidden", borderRadius: "16px" }}>
+          <img src={main.src} alt={main.alt} width={main.w} height={main.h} loading="lazy" decoding="async" style={{ ...img, objectPosition: "top" }} />
+        </div>
+        <figcaption style={{ fontSize: "12px", opacity: 0.7, marginTop: "6px" }}>{main.caption}</figcaption>
+      </figure>
+      {rest.length > 0 && (
+        <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.max(rest.length, 2)}, 1fr)`, gap: "8px" }}>
+          {rest.map((p) => (
+            <figure key={p.src} style={{ margin: 0 }}>
+              <div style={{ aspectRatio: "4 / 3", overflow: "hidden", borderRadius: "12px" }}>
+                <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" style={{ ...img, borderRadius: "12px" }} />
+              </div>
+              <figcaption style={{ fontSize: "11px", opacity: 0.7, marginTop: "4px" }}>{p.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function ProReferences() {
   return (
     <>
@@ -22,6 +50,7 @@ export default function ProReferences() {
         <div style={grid(290)}>
           {PRO_REFERENCES.map((r) => (
             <article key={r.title} style={{ ...glass, display: "flex", flexDirection: "column", gap: "14px" }}>
+              {r.photos && <RefPhotos photos={r.photos} />}
               <span style={{ color: BEIGE, fontSize: "11px", letterSpacing: "2.5px", fontWeight: 700 }}>{r.tag}</span>
               <h3 style={{ fontFamily: "serif", fontSize: "24px", fontWeight: 300, lineHeight: 1.25 }}>{r.title}</h3>
               <p style={{ fontSize: "14px", opacity: 0.8 }}>{r.client}</p>
