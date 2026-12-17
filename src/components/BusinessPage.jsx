@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
+import ProReferences from "./ProReferences";
 
 export default function BusinessPage() {
   
@@ -111,6 +112,21 @@ export default function BusinessPage() {
           ))}
         </div>
 
+        <ProReferences />
+
+        {/* Liens vers les pages détaillées (SEO) */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "20px", marginBottom: "60px" }}>
+          {[
+            { to: "/seminaire-entreprise", t: "Séminaires d'entreprise", d: "Séminaires, retraites et incentives, en France et à l'étranger." },
+            { to: "/voyage-cse", t: "Voyages CSE", d: "Week-ends, séjours et sorties pour vos salariés." }
+          ].map((item) => (
+            <Link key={item.to} to={item.to} style={{ ...glassStyle, textDecoration: "none", color: "white", display: "block" }}>
+              <h3 style={{ fontFamily: "serif", fontSize: "24px", marginBottom: "10px", color: "#f6decd", fontWeight: "300" }}>{item.t} →</h3>
+              <p style={{ fontSize: "15px", opacity: 0.9, lineHeight: "1.6", fontWeight: "300" }}>{item.d}</p>
+            </Link>
+          ))}
+        </div>
+
         <div style={{ ...glassStyle, background: "rgba(0, 0, 0, 0.7)", padding: "clamp(50px, 10vw, 80px) 30px", textAlign: "center", border: "1px solid rgba(246, 222, 205, 0.3)" }}>
           <h2 style={{ fontFamily: "serif", fontSize: "clamp(2rem, 5vw, 3.2rem)", marginBottom: "20px", fontWeight: "300", ...textShadowStyle }}>
             Parlons de votre prochain projet.
@@ -119,9 +135,14 @@ export default function BusinessPage() {
             Optimisez votre temps et assurez le succès de votre événement.
           </p>
           
-          <button onClick={openCalendly} style={{ background: "#f6decd", color: "#3b2a1e", padding: "22px 60px", borderRadius: "50px", border: "none", fontWeight: "800", fontSize: "14px", letterSpacing: "2px", cursor: "pointer", boxShadow: "0 10px 40px rgba(0,0,0,0.6)" }}>
-            PRENDRE RENDEZ-VOUS
-          </button>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "15px", justifyContent: "center" }}>
+            <Link to="/devis?type=seminaire" style={{ background: "#f6decd", color: "#3b2a1e", padding: "22px 50px", borderRadius: "50px", fontWeight: "800", fontSize: "14px", letterSpacing: "2px", textDecoration: "none", boxShadow: "0 10px 40px rgba(0,0,0,0.6)" }}>
+              DEMANDER UN DEVIS
+            </Link>
+            <button onClick={openCalendly} style={{ background: "rgba(0,0,0,0.3)", color: "#f6decd", padding: "22px 50px", borderRadius: "50px", border: "1px solid #f6decd", fontWeight: "800", fontSize: "14px", letterSpacing: "2px", cursor: "pointer" }}>
+              RÉSERVER UN APPEL
+            </button>
+          </div>
         </div>
       </motion.div>
     </div>

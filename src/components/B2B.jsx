@@ -32,10 +32,10 @@ export default function B2B() {
 
         <div style={{ textAlign: 'center', background: 'rgba(255,255,255,0.03)', padding: '30px', borderRadius: '30px', border: '1px solid rgba(255,255,255,0.05)' }}>
           <h3 style={{ fontSize: '18px', marginBottom: '20px' }}>Un projet spécifique ?</h3>
-          <p style={{ fontSize: '14px', opacity: 0.7, marginBottom: '30px' }}>Découvrez notre offre dédiée aux professionnels.</p>
+          <p style={{ fontSize: '14px', opacity: 0.7, marginBottom: '30px' }}>Séminaires, voyages CSE, incentives : découvrez l'offre dédiée aux professionnels.</p>
           <Link to="/business" style={{ textDecoration: 'none' }}>
             <button style={{ width: '100%', padding: '18px', borderRadius: '50px', background: '#f6decd', color: '#3b2a1e', fontWeight: 'bold', border: 'none', cursor: 'pointer' }}>
-              VOIR LA BROCHURE DIGITALE
+              DÉCOUVRIR L'OFFRE ENTREPRISES
             </button>
           </Link>
         </div>

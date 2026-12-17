@@ -3,7 +3,7 @@
   <!-- Page d'accueil -->
   <url>
     <loc>https://hibatravelplanner.com/</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -11,15 +11,55 @@
   <!-- Page Business B2B -->
   <url>
     <loc>https://hibatravelplanner.com/business</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <!-- Séminaire d'entreprise -->
+  <url>
+    <loc>https://hibatravelplanner.com/seminaire-entreprise</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Voyage CSE -->
+  <url>
+    <loc>https://hibatravelplanner.com/voyage-cse</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- Travel planner -->
+  <url>
+    <loc>https://hibatravelplanner.com/travel-planner</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- EVJF et voyages de groupe -->
+  <url>
+    <loc>https://hibatravelplanner.com/evjf-voyage-groupe</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- Demande de devis -->
+  <url>
+    <loc>https://hibatravelplanner.com/devis</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
 
   <!-- Guide Essentiel -->
   <url>
     <loc>https://hibatravelplanner.com/formule/guide-essentiel</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -27,7 +67,7 @@
   <!-- Évasion Express -->
   <url>
     <loc>https://hibatravelplanner.com/formule/evasion-express</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -35,7 +75,7 @@
   <!-- Séjour Sérénité -->
   <url>
     <loc>https://hibatravelplanner.com/formule/sejour-serenite</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -43,7 +83,7 @@
   <!-- Grand Voyageur -->
   <url>
     <loc>https://hibatravelplanner.com/formule/grand-voyageur</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -51,14 +91,14 @@
   <!-- Sur Mesure -->
   <url>
     <loc>https://hibatravelplanner.com/formule/sur-mesure</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <!-- Page Mentions légales -->
   <url>
     <loc>https://hibatravelplanner.com/legal</loc>
-    <lastmod>2026-07-06</lastmod>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

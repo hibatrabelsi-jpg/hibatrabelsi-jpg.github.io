@@ -66,7 +66,6 @@ export default function Contact() {
     e.preventDefault();
     const form = e.target;
     const data = new FormData(form);
-    const formEmail = data.get('email');
 
     setIsLoading(true);
     try {
@@ -80,7 +79,6 @@ export default function Contact() {
         form.reset();
         // Track successful form submission
         trackEvent(ANALYTICS_EVENTS.CONTACT_FORM_SUBMIT, {
-          email: formEmail,
           status: 'success'
         });
       } else {

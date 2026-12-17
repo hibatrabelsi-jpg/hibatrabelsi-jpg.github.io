@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { LANDING_PAGES } from '../constants/landingPages';
 
 /**
  * Footer Component
@@ -103,6 +104,18 @@ export default function Footer() {
                 B2B / Business
               </Link>
             </li>
+            {Object.values(LANDING_PAGES).map((page) => (
+              <li key={page.slug} style={{ marginBottom: '6px' }}>
+                <Link
+                  to={`/${page.slug}`}
+                  style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none', fontSize: '12px' }}
+                  onMouseEnter={(e) => (e.target.style.color = '#f6decd')}
+                  onMouseLeave={(e) => (e.target.style.color = 'rgba(255, 255, 255, 0.8)')}
+                >
+                  {page.navLabel}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 

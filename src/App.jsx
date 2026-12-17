@@ -2,12 +2,15 @@ import { BrowserRouter as Router, Routes, Route, useLocation } from "react-route
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, lazy, Suspense } from "react";
 import BackgroundVideo from "./components/BackgroundVideo";
+import Header from "./components/Header";
+import DevisPage from "./components/DevisPage";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Features from "./components/Features";
 import B2B from "./components/B2B";
 import Testimonials from "./components/Testimonials";
 import FormuleDetail from "./components/FormuleDetail";
+import LandingPage from "./components/LandingPage";
 import BusinessPage from "./components/BusinessPage";
 import ChatBot from "./components/ChatBot";
 import SEO from "./components/SEO";
@@ -17,6 +20,7 @@ import CookieBanner from "./components/CookieBanner";
 import Footer from "./components/Footer";
 import DemoMode from "./components/DemoMode";
 import { FORMULES } from "./constants/formules";
+import { LANDING_PAGES } from "./constants/landingPages";
 
 // Lazy-load Contact component pour optimiser les performances
 const Contact = lazy(() => import("./components/Contact"));
@@ -97,6 +101,25 @@ function AnimatedRoutes() {
           </motion.div>
         } />
 
+        <Route path="/devis" element={
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }}>
+            <main id="main-content">
+              <DevisPage />
+            </main>
+          </motion.div>
+        } />
+
+        {/* Pages d'atterrissage SEO (contenu dans constants/landingPages.js) */}
+        {Object.keys(LANDING_PAGES).map((slug) => (
+          <Route key={slug} path={`/${slug}`} element={
+            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }}>
+              <main id="main-content">
+                <LandingPage slug={slug} />
+              </main>
+            </motion.div>
+          } />
+        ))}
+
         {Object.entries(detailsFormules).map(([id, info]) => (
           <Route key={id} path={`/formule/${id}`} element={<FormuleDetail id={id} {...info} />} />
         ))}
@@ -112,6 +135,7 @@ export default function App() {
         <ScrollToTop />
         <div style={{ position: 'relative', width: '100%' }}>
         <BackgroundVideo />
+        <Header />
         <AnimatedRoutes />
         <Footer />
         <ChatBot />

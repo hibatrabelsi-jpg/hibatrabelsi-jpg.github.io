@@ -37,6 +37,10 @@ export const ANALYTICS_EVENTS = {
 
   // Navigation
   BUSINESS_PAGE_VIEWED: 'business_page_viewed',
+  LANDING_CTA_CLICK: 'landing_cta_click',
+  QUOTE_CTA_CLICK: 'quote_cta_click',
+  QUOTE_FORM_SUBMIT: 'quote_form_submit',
+  QUOTE_FORM_ERROR: 'quote_form_error',
 
   // Avis / Testimonials
   GOOGLE_REVIEWS_CLICKED: 'google_reviews_clicked',
