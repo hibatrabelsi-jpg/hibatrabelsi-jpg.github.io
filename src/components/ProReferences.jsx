@@ -57,6 +57,7 @@ export default function ProReferences() {
               <ul style={{ paddingLeft: "20px", display: "grid", gap: "8px", fontSize: "15px", lineHeight: 1.55, fontWeight: 300 }}>
                 {r.points.map((p) => <li key={p}>{p}</li>)}
               </ul>
+              {r.document && <RefPhotos photos={[r.document]} />}
               {r.quote && (
                 <blockquote style={{ margin: "auto 0 0", paddingTop: "14px", borderTop: "1px solid rgba(246,222,205,0.2)", fontFamily: "serif", fontStyle: "italic", fontSize: "17px", color: BEIGE }}>
                   « {r.quote.text} »

@@ -14,9 +14,14 @@ export const PRO_REFERENCES = [
       "Disponible pendant tout le séjour",
     ],
     quote: { text: "On ne se sent jamais abandonnée, et ça change tout.", author: "Mariama T., avis Google" },
+    // Photos jointes par la cliente à son avis Google
     photos: [
-      { src: "/images/references/suisse-planning-groupe.jpg", alt: "Extrait du planning remis au groupe : journée au lac d'Oeschinen, heure par heure", caption: "Extrait du planning remis au groupe", w: 800, h: 510 },
+      { src: "/images/references/suisse-lac-oeschinen.jpg", alt: "Lac d'Oeschinen au pied des montagnes, à Kandersteg en Suisse", caption: "Lac d'Oeschinen, photo de Mariama T.", w: 800, h: 600 },
+      { src: "/images/references/suisse-vallee-kandersteg.jpg", alt: "Vue sur la vallée et le village de Kandersteg", caption: "Kandersteg", w: 800, h: 600 },
+      { src: "/images/references/suisse-gorges-aar.jpg", alt: "Passerelle au-dessus de l'eau dans les gorges de l'Aar, à Meiringen", caption: "Gorges de l'Aar", w: 800, h: 600 },
+      { src: "/images/references/suisse-funiculaire.jpg", alt: "Funiculaire rouge des chutes de Reichenbach, à Meiringen", caption: "Funiculaire", w: 800, h: 600 },
     ],
+    document: { src: "/images/references/suisse-planning-groupe.jpg", alt: "Extrait du planning remis au groupe : journée au lac d'Oeschinen, heure par heure", caption: "Extrait du planning remis au groupe", w: 840, h: 540 },
   },
   {
     tag: "CSE · MARSEILLE → BRUXELLES",
