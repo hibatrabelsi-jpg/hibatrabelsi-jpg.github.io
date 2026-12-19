@@ -23,10 +23,10 @@ export const LANDING_PAGES = {
       keywords:
         "organisation séminaire entreprise, séminaire Var, séminaire Toulon, incentive, retraite d'équipe, team building, voyage d'entreprise, MICE",
     },
-    eyebrow: "ENTREPRISES · MICE",
+    eyebrow: "ENTREPRISES · FRANCE ET ÉTRANGER",
     h1: ["Organisation de", "séminaire d'entreprise"],
     intro:
-      "Séminaire de direction, retraite d'équipe, incentive ou voyage de récompense : je conçois et j'organise vos événements professionnels, au départ du Var, partout en France et à l'étranger. Vous fixez les objectifs, je m'occupe de la logistique.",
+      "Séminaire de direction, retraite d'équipe, incentive ou voyage de récompense : je conçois et j'organise vos événements professionnels partout en France et à l'étranger. Vous fixez les objectifs, je m'occupe de la logistique.",
     benefits: {
       title: "Ce que je prends en charge",
       items: [
@@ -41,6 +41,15 @@ export const LANDING_PAGES = {
       items: [
         { t: "Conception", d: "Je construis le programme complet, je sélectionne les lieux et les prestataires, et je vous remets un dossier prêt à réserver. Vous gardez la main sur les réservations." },
         { t: "Coordination complète", d: "Je négocie, je réserve et je coordonne les prestataires pour vous. Les contrats sont à votre nom et vous payez en direct : rien ne transite par moi. Vous validez les grandes étapes, je gère le reste." },
+      ],
+    },
+    quote: {
+      title: "Votre devis",
+      intro: "Chaque séminaire est différent : le lieu, la saison, la taille du groupe et le programme changent tout. Je chiffre donc votre projet à vous.",
+      items: [
+        "Un premier échange pour comprendre votre projet et votre enveloppe.",
+        "Une proposition chiffrée, adaptée à votre groupe.",
+        "Mes honoraires indiqués clairement, à part, avant tout engagement.",
       ],
     },
     steps: {
@@ -58,7 +67,7 @@ export const LANDING_PAGES = {
       items: ["Toulon, Hyères et la presqu'île de Giens", "La Côte d'Azur et la Provence", "Les grandes villes de France", "Les capitales européennes", "Le Maroc, l'Espagne, l'Italie et au-delà"],
     },
     faq: [
-      { q: "Quel budget prévoir pour un séminaire d'entreprise ?", a: "Tout dépend du nombre de participants, de la durée, de la destination et du niveau de prestation. Après un premier échange, je vous envoie une proposition avec un devis précis. L'accompagnement est sur devis." },
+      { q: "Quel budget prévoir pour un séminaire d'entreprise ?", a: "Tout dépend du nombre de participants, de la durée, de la destination, de la saison et du niveau de prestation. Après un premier échange, je vous envoie une proposition chiffrée pour votre groupe, avec mes honoraires indiqués à part, avant tout engagement." },
       { q: "Pour combien de personnes organisez-vous des séminaires ?", a: "Du petit groupe d'une dizaine de personnes aux projets de 100 participants. Parlons de votre groupe : je vous dirai honnêtement ce qui est réaliste pour vos dates." },
       { q: "Vous travaillez seule : que se passe-t-il en cas d'imprévu ?", a: "Vous avez une seule interlocutrice, qui connaît tout votre dossier. Les contrats sont à votre nom, et vous recevez le planning complet avec les contacts de chaque prestataire : rien ne repose uniquement sur moi." },
       { q: "Combien de temps à l'avance faut-il s'y prendre ?", a: "Le plus tôt possible, surtout en haute saison et pour les grands groupes, afin d'avoir le choix des lieux. Pour un petit groupe, quelques semaines peuvent suffire." },

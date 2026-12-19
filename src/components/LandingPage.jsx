@@ -155,6 +155,19 @@ export default function LandingPage({ slug }) {
             </Reveal>
           )}
 
+          {page.quote && (
+            <Reveal style={sectionStyle}>
+              <section aria-labelledby="quote-title" style={glass}>
+                <h2 id="quote-title" style={{ ...h2Style, marginBottom: "15px" }}>{page.quote.title}</h2>
+                <p style={{ ...pStyle, marginBottom: "20px" }}>{page.quote.intro}</p>
+                <ol style={{ ...pStyle, paddingLeft: "22px", display: "grid", gap: "8px", marginBottom: "28px", listStyle: "decimal" }}>
+                  {page.quote.items.map((it) => <li key={it}>{it}</li>)}
+                </ol>
+                <Link to={`/devis?type=${page.devisType}`} onClick={onCta("devis_section")} style={btn}>{page.cta.label}</Link>
+              </section>
+            </Reveal>
+          )}
+
           {page.formules && (
             <Reveal style={sectionStyle}>
               <section aria-labelledby="formules-title">
