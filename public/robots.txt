@@ -6,6 +6,7 @@ Disallow: /.env
 
 # Sitemap
 Sitemap: https://hibatravelplanner.com/sitemap.xml
+Sitemap: https://hibatravelplanner.com/planner-2027/sitemap.xml
 
 # Crawl delay
 Crawl-delay: 1
