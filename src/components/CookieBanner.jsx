@@ -65,7 +65,7 @@ export default function CookieBanner() {
     >
       <h3 style={{
         color: '#f6decd',
-        fontFamily: 'serif',
+        fontFamily: "var(--serif)",
         fontSize: '14px',
         marginTop: 0,
         marginBottom: '8px'
@@ -75,7 +75,7 @@ export default function CookieBanner() {
 
       <p style={{
         color: 'rgba(255, 255, 255, 0.8)',
-        fontSize: '12px',
+        fontSize: '13px',
         lineHeight: '1.5',
         marginBottom: '12px'
       }}>
@@ -100,7 +100,7 @@ export default function CookieBanner() {
             border: 'none',
             padding: '8px 12px',
             borderRadius: '8px',
-            fontSize: '11px',
+            fontSize: '13px',
             fontWeight: 'bold',
             cursor: 'pointer',
             flex: 1
@@ -119,7 +119,7 @@ export default function CookieBanner() {
             border: '1px solid rgba(246, 222, 205, 0.5)',
             padding: '8px 12px',
             borderRadius: '8px',
-            fontSize: '11px',
+            fontSize: '13px',
             fontWeight: 'bold',
             cursor: 'pointer',
             flex: 1

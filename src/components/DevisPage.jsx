@@ -96,8 +96,8 @@ export default function DevisPage() {
       <div style={{ minHeight: "100vh", color: "white", padding: "clamp(30px, 6vh, 70px) 20px 80px", display: "flex", justifyContent: "center" }}>
         <div style={{ width: "100%", maxWidth: "860px" }}>
           <header style={{ marginBottom: "35px", ...TEXT_ON_VIDEO }}>
-            <span style={{ color: BEIGE, letterSpacing: "4px", fontSize: "11px", fontWeight: "bold" }}>PARTICULIERS · ENTREPRISES · CSE · GROUPES</span>
-            <h1 style={{ fontFamily: "serif", fontSize: "clamp(2.2rem, 6vw, 3.8rem)", fontWeight: 300, lineHeight: 1.1, margin: "12px 0 18px" }}>
+            <span style={{ color: BEIGE, letterSpacing: "4px", fontSize: "13px", fontWeight: "bold" }}>PARTICULIERS · ENTREPRISES · CSE · GROUPES</span>
+            <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(2.2rem, 6vw, 3.8rem)", fontWeight: 300, lineHeight: 1.1, margin: "12px 0 18px" }}>
               Demander un <span style={{ fontStyle: "italic", color: BEIGE }}>devis</span>
             </h1>
             <p style={{ fontSize: "18px", lineHeight: 1.6, fontWeight: 300, maxWidth: "680px" }}>
@@ -107,7 +107,7 @@ export default function DevisPage() {
 
           {status === "SUCCESS" ? (
             <div role="status" style={{ ...glass, textAlign: "center" }}>
-              <h2 style={{ fontFamily: "serif", fontSize: "2rem", fontWeight: 300, marginBottom: "15px" }}>Merci, votre demande est bien partie.</h2>
+              <h2 style={{ fontFamily: "var(--serif)", fontSize: "2rem", fontWeight: 300, marginBottom: "15px" }}>Merci, votre demande est bien partie.</h2>
               <p style={{ fontSize: "17px", lineHeight: 1.6, opacity: 0.9, marginBottom: "30px" }}>Je reviens vers vous par e-mail. Si c'est urgent, vous pouvez aussi réserver un appel.</p>
               <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer" style={{ color: BEIGE }}>Réserver un appel de 30 minutes</a>
               <p style={{ marginTop: "25px" }}><Link to="/" style={{ color: "white", opacity: 0.8 }}>Retour à l'accueil</Link></p>

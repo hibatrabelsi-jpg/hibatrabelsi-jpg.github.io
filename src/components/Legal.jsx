@@ -13,7 +13,7 @@ export default function Legal() {
   };
 
   const titleStyle = {
-    fontFamily: 'serif',
+    fontFamily: "var(--serif)",
     fontSize: '2rem',
     color: '#f6decd',
     marginBottom: '20px',
@@ -34,7 +34,7 @@ export default function Legal() {
         transition={{ duration: 0.8 }}
         style={{ maxWidth: '1000px', margin: '0 auto' }}
       >
-        <h1 style={{ color: 'white', fontFamily: 'serif', fontSize: '3.5rem', marginBottom: '50px' }}>
+        <h1 style={{ color: 'white', fontFamily: "var(--serif)", fontSize: '3.5rem', marginBottom: '50px' }}>
           Mentions Légales & Politique de Confidentialité
         </h1>
 

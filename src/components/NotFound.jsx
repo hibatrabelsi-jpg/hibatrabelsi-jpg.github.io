@@ -10,7 +10,7 @@ export default function NotFound() {
         <title>Page introuvable | Hiba Travel Planner</title>
         <meta name="robots" content="noindex" />
       </Helmet>
-      <h1 style={{ fontFamily: "serif", fontSize: "clamp(2.2rem, 6vw, 3.8rem)", fontWeight: 300, lineHeight: 1.1 }}>
+      <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(2.2rem, 6vw, 3.8rem)", fontWeight: 300, lineHeight: 1.1 }}>
         Cette page <span style={{ fontStyle: "italic", color: "#f6decd" }}>n'existe pas.</span>
       </h1>
       <p style={{ fontSize: "18px", lineHeight: 1.6 }}>Le lien est peut-être ancien, ou l'adresse mal recopiée.</p>

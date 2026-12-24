@@ -57,7 +57,7 @@ export default function BusinessPage() {
     <div style={{ minHeight: "100vh", color: "white", padding: "clamp(40px, 8vh, 100px) 20px", display: "flex", flexDirection: "column", alignItems: "center", fontFamily: "'Inter', sans-serif" }}>
       
       <div style={{ width: "100%", maxWidth: "1100px", marginBottom: "40px" }}>
-        <Link to="/" style={{ color: "#f6decd", textDecoration: "none", fontSize: "12px", display: "flex", alignItems: "center", gap: "10px", fontWeight: "600", letterSpacing: "2px", ...textShadowStyle }}>
+        <Link to="/" style={{ color: "#f6decd", textDecoration: "none", fontSize: "13px", display: "flex", alignItems: "center", gap: "10px", fontWeight: "600", letterSpacing: "2px", ...textShadowStyle }}>
           ← RETOUR
         </Link>
       </div>
@@ -65,9 +65,9 @@ export default function BusinessPage() {
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} style={{ width: "100%", maxWidth: "1100px" }}>
         
         <header style={{ marginBottom: "60px" }}>
-          <span style={{ color: "#f6decd", letterSpacing: "4px", fontSize: "11px", fontWeight: "bold", display: "block", marginBottom: "15px", ...textShadowStyle }}>OFFRE CORPORATE</span>
+          <span style={{ color: "#f6decd", letterSpacing: "4px", fontSize: "13px", fontWeight: "bold", display: "block", marginBottom: "15px", ...textShadowStyle }}>OFFRE CORPORATE</span>
           <h1 style={{ 
-            fontFamily: "serif", 
+            fontFamily: "var(--serif)", 
             fontSize: "clamp(2.5rem, 8vw, 5rem)", 
             lineHeight: "1.1", 
             fontWeight: "300",
@@ -81,7 +81,7 @@ export default function BusinessPage() {
         {/* PARAGRAPHE CORRIGÉ : POLICE SERIF + ESPACEMENT LUXE */}
         <section style={{ marginBottom: "60px", maxWidth: "900px" }}>
           <p style={{ 
-            fontFamily: "serif", // Changement de police ici
+            fontFamily: "var(--serif)", // Changement de police ici
             fontSize: "clamp(20px, 2.5vw, 26px)", 
             lineHeight: "1.6", 
             color: "white", 
@@ -104,10 +104,10 @@ export default function BusinessPage() {
           borderLeft: "3px solid #f6decd",
           maxWidth: "850px" 
         }}>
-          <p style={{ fontFamily: "serif", fontSize: "24px", fontStyle: "italic", color: "#f6decd", lineHeight: "1.5", marginBottom: "15px", ...textShadowStyle }}>
+          <p style={{ fontFamily: "var(--serif)", fontSize: "24px", fontStyle: "italic", color: "#f6decd", lineHeight: "1.5", marginBottom: "15px", ...textShadowStyle }}>
             "Ma mission est de transformer votre vision stratégique en une logistique d'exception, pour que chaque séminaire devienne un investissement rentable pour l'épanouissement de vos équipes."
           </p>
-          <p style={{ fontWeight: "700", fontSize: "11px", letterSpacing: "3px", color: "white", textTransform: "uppercase", opacity: 0.9, ...textShadowStyle }}>
+          <p style={{ fontWeight: "700", fontSize: "13px", letterSpacing: "3px", color: "white", textTransform: "uppercase", opacity: 0.9, ...textShadowStyle }}>
             — Hiba, Votre partenaire Travel Planner 
           </p>
         </div>
@@ -119,7 +119,7 @@ export default function BusinessPage() {
             { t: "Expériences de Cohésion", d: "Des moments de rupture avec le quotidien pour valoriser vos talents et booster la performance collective." }
           ].map((item, i) => (
             <div key={i} style={glassStyle}>
-              <h3 style={{ fontFamily: "serif", fontSize: "26px", marginBottom: "15px", color: "#f6decd", fontWeight: "300", ...textShadowStyle }}>{item.t}</h3>
+              <h3 style={{ fontFamily: "var(--serif)", fontSize: "26px", marginBottom: "15px", color: "#f6decd", fontWeight: "300", ...textShadowStyle }}>{item.t}</h3>
               <p style={{ fontSize: "16px", opacity: 0.9, lineHeight: "1.6", fontWeight: "300", ...textShadowStyle }}>{item.d}</p>
             </div>
           ))}
@@ -134,14 +134,14 @@ export default function BusinessPage() {
             { to: "/voyage-cse", t: "Voyages CSE", d: "Week-ends, séjours et sorties pour vos salariés." }
           ].map((item) => (
             <Link key={item.to} to={item.to} style={{ ...glassStyle, textDecoration: "none", color: "white", display: "block" }}>
-              <h3 style={{ fontFamily: "serif", fontSize: "24px", marginBottom: "10px", color: "#f6decd", fontWeight: "300" }}>{item.t} →</h3>
+              <h3 style={{ fontFamily: "var(--serif)", fontSize: "24px", marginBottom: "10px", color: "#f6decd", fontWeight: "300" }}>{item.t} →</h3>
               <p style={{ fontSize: "15px", opacity: 0.9, lineHeight: "1.6", fontWeight: "300" }}>{item.d}</p>
             </Link>
           ))}
         </div>
 
         <div style={{ ...glassStyle, background: "rgba(0, 0, 0, 0.7)", padding: "clamp(50px, 10vw, 80px) 30px", textAlign: "center", border: "1px solid rgba(246, 222, 205, 0.3)" }}>
-          <h2 style={{ fontFamily: "serif", fontSize: "clamp(2rem, 5vw, 3.2rem)", marginBottom: "20px", fontWeight: "300", ...textShadowStyle }}>
+          <h2 style={{ fontFamily: "var(--serif)", fontSize: "clamp(2rem, 5vw, 3.2rem)", marginBottom: "20px", fontWeight: "300", ...textShadowStyle }}>
             Parlons de votre prochain projet.
           </h2>
           <p style={{ marginBottom: "40px", opacity: 0.9, fontSize: "18px", fontWeight: "300", ...textShadowStyle }}>

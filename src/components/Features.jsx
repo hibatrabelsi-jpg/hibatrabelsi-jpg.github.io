@@ -65,7 +65,7 @@ export default function Features() {
     <section id="formules" style={{ padding: 'clamp(60px, 10vh, 100px) 20px', color: 'white' }}>
       <div style={{ textAlign: 'center', marginBottom: 'clamp(40px, 8vw, 80px)' }}>
         <h2 style={{ 
-          fontFamily: 'serif', 
+          fontFamily: "var(--serif)", 
           fontSize: 'clamp(2.5rem, 8vw, 3.5rem)', // Titre plus petit sur mobile
           fontWeight: '300' 
         }}>
@@ -92,11 +92,11 @@ export default function Features() {
             }}
           >
             {f.special && (
-              <span style={{ color: '#f6decd', fontSize: '10px', letterSpacing: '4px', marginBottom: '10px', fontWeight: 'bold' }}>
+              <span style={{ color: '#f6decd', fontSize: '12px', letterSpacing: '4px', marginBottom: '10px', fontWeight: 'bold' }}>
                 PRESTIGE
               </span>
             )}
-            <h3 style={{ fontFamily: 'serif', fontSize: '26px', marginBottom: '10px' }}>{f.nom}</h3>
+            <h3 style={{ fontFamily: "var(--serif)", fontSize: '26px', marginBottom: '10px' }}>{f.nom}</h3>
             <p style={{ color: '#f6decd', fontSize: '20px', fontWeight: 'bold', marginBottom: '20px' }}>{f.prix}</p>
             <p style={{ fontSize: '14px', opacity: 0.7, marginBottom: '30px', lineHeight: '1.6', minHeight: '60px' }}>{f.desc}</p>
             
@@ -110,27 +110,19 @@ export default function Features() {
             </ul>
 
             <Link
-              to={f.special ? "/" : `/formule/${f.id}`}
-              onClick={(e) => {
-                if (f.special) {
-                  e.preventDefault();
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                } else {
-                  handleFormuleClick(f.id, f.nom);
-                }
-              }}
-              style={{ textDecoration: 'none', marginTop: '30px' }}
-            >
-              <button style={{ 
-                width: '100%', padding: '16px', borderRadius: '50px', 
-                fontSize: '11px', fontWeight: 'bold', letterSpacing: '2px', cursor: 'pointer',
+              to={f.special ? "/#contact" : `/formule/${f.id}`}
+              onClick={() => { if (!f.special) handleFormuleClick(f.id, f.nom); }}
+              aria-label={f.special ? undefined : `Sélectionner la formule ${f.nom}`}
+              style={{
+                display: 'block', textAlign: 'center', textDecoration: 'none', marginTop: '30px',
+                padding: '16px', borderRadius: '50px',
+                fontSize: '13px', fontWeight: 'bold', letterSpacing: '2px',
                 border: f.special ? 'none' : '1px solid rgba(246, 222, 205, 0.3)',
                 background: f.special ? '#f6decd' : 'transparent',
                 color: f.special ? '#3b2a1e' : 'white',
-                transition: 'all 0.3s ease'
-              }}>
-                {f.special ? 'DEMANDER UN DEVIS' : 'SÉLECTIONNER'}
-              </button>
+              }}
+            >
+              {f.special ? 'DEMANDER UN DEVIS' : 'SÉLECTIONNER'}
             </Link>
           </motion.div>
         ))}

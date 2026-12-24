@@ -53,7 +53,7 @@ export default function Header() {
     padding: "11px 22px",
     borderRadius: "50px",
     fontWeight: 800,
-    fontSize: "12px",
+    fontSize: "13px",
     letterSpacing: "1.5px",
     textDecoration: "none",
     whiteSpace: "nowrap",
@@ -84,7 +84,7 @@ export default function Header() {
         <nav aria-label="Navigation principale" style={{ maxWidth: "1200px", margin: "0 auto", height: "100%", padding: "0 20px", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "20px" }}>
           <Link to="/" aria-label="Hiba Travel Planner, accueil" style={{ display: "flex", alignItems: "center", gap: "10px", textDecoration: "none", color: "white" }}>
             <img src="/logo-light.png" alt="" width="40" height="40" style={{ width: 40, height: 40, objectFit: "contain" }} />
-            <span style={{ fontFamily: "serif", fontSize: "20px", fontWeight: 300 }}>
+            <span style={{ fontFamily: "var(--serif)", fontSize: "20px", fontWeight: 300 }}>
               Hiba <span style={{ color: BEIGE, fontStyle: "italic" }}>Travel Planner</span>
             </span>
           </Link>

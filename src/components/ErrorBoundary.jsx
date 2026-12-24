@@ -44,7 +44,7 @@ export default class ErrorBoundary extends Component {
               border: '1px solid rgba(255, 255, 255, 0.1)',
             }}
           >
-            <h2 style={{ fontFamily: 'serif', fontSize: '2rem', marginTop: 0 }}>
+            <h2 style={{ fontFamily: "var(--serif)", fontSize: '2rem', marginTop: 0 }}>
               Oups ! Une erreur est survenue
             </h2>
             <p style={{ color: 'rgba(255, 255, 255, 0.8)', marginBottom: '20px' }}>

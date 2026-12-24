@@ -106,14 +106,14 @@ export default function Contact() {
         
         {status === "SUCCESS" ? (
           <div style={{ textAlign: 'center', padding: '40px' }}>
-            <h2 style={{ fontFamily: 'serif', color: '#f6decd', fontSize: '3rem', ...textShadowStyle }}>Merci !</h2>
+            <h2 style={{ fontFamily: "var(--serif)", color: '#f6decd', fontSize: '3rem', ...textShadowStyle }}>Merci !</h2>
             <p style={{ color: 'white', marginTop: '20px', ...textShadowStyle }}>Votre demande a bien été transmise.</p>
             <button aria-label="Retour au formulaire de contact" onClick={() => setStatus("")} style={{ marginTop: '30px', background: 'none', border: '1px solid #f6decd', color: '#f6decd', padding: '12px 25px', borderRadius: '50px', cursor: 'pointer' }}>RETOUR</button>
           </div>
         ) : (
           <>
             <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-              <h2 style={{ fontFamily: 'serif', fontSize: 'clamp(2.5rem, 8vw, 4rem)', color: 'white', fontWeight: '300', ...textShadowStyle }}>
+              <h2 style={{ fontFamily: "var(--serif)", fontSize: 'clamp(2.5rem, 8vw, 4rem)', color: 'white', fontWeight: '300', ...textShadowStyle }}>
                 Contactez-<span style={{ fontStyle: 'italic', color: '#f6decd' }}>moi</span>
               </h2>
             </div>
@@ -133,7 +133,7 @@ export default function Contact() {
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '40px' }}>
                 <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.3)' }}></div>
-                <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: '12px', fontWeight: 'bold' }}>OU PAR MESSAGE</span>
+                <span style={{ color: 'rgba(255,255,255,0.7)', fontSize: '13px', fontWeight: 'bold' }}>OU PAR MESSAGE</span>
                 <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.3)' }}></div>
             </div>
 

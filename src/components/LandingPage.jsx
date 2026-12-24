@@ -24,8 +24,8 @@ const glass = {
   boxSizing: "border-box",
 };
 
-const h2Style = { fontFamily: "serif", fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)", fontWeight: 300, marginBottom: "30px", ...shadow };
-const h3Style = { fontFamily: "serif", fontSize: "22px", color: BEIGE, fontWeight: 300, marginBottom: "12px" };
+const h2Style = { fontFamily: "var(--serif)", fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)", fontWeight: 300, marginBottom: "30px", ...shadow };
+const h3Style = { fontFamily: "var(--serif)", fontSize: "22px", color: BEIGE, fontWeight: 300, marginBottom: "12px" };
 const pStyle = { fontSize: "16px", lineHeight: 1.7, opacity: 0.92, fontWeight: 300 };
 const grid = (min) => ({ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))`, gap: "20px" });
 const sectionStyle = { marginBottom: "80px" };
@@ -120,22 +120,22 @@ export default function LandingPage({ slug }) {
 
       <div style={{ minHeight: "100vh", color: "white", padding: "clamp(40px, 8vh, 100px) 20px", display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div style={{ width: "100%", maxWidth: "1100px" }}>
-          <nav aria-label="Fil d'Ariane" style={{ marginBottom: "40px", fontSize: "12px", letterSpacing: "2px", fontWeight: 600, ...shadow }}>
+          <nav aria-label="Fil d'Ariane" style={{ marginBottom: "40px", fontSize: "13px", letterSpacing: "2px", fontWeight: 600, ...shadow }}>
             <Link to="/" style={{ color: BEIGE, textDecoration: "none" }}>← ACCUEIL</Link>
             <span style={{ opacity: 0.7 }}> / {page.navLabel.toUpperCase()}</span>
           </nav>
 
           {/* En-tête */}
           <header style={{ marginBottom: "50px" }}>
-            <span style={{ color: BEIGE, letterSpacing: "4px", fontSize: "11px", fontWeight: "bold", display: "block", marginBottom: "15px", ...shadow }}>{page.eyebrow}</span>
-            <h1 style={{ fontFamily: "serif", fontSize: "clamp(2.4rem, 7vw, 4.6rem)", lineHeight: 1.1, fontWeight: 300, ...shadow }}>
+            <span style={{ color: BEIGE, letterSpacing: "4px", fontSize: "13px", fontWeight: "bold", display: "block", marginBottom: "15px", ...shadow }}>{page.eyebrow}</span>
+            <h1 style={{ fontFamily: "var(--serif)", fontSize: "clamp(2.4rem, 7vw, 4.6rem)", lineHeight: 1.1, fontWeight: 300, ...shadow }}>
               {page.h1[0]} <br />
               <span style={{ fontStyle: "italic", color: BEIGE }}>{page.h1[1]}</span>
             </h1>
           </header>
 
           <section style={{ ...sectionStyle, maxWidth: "900px" }}>
-            <p style={{ fontFamily: "serif", fontSize: "clamp(19px, 2.4vw, 24px)", lineHeight: 1.6, fontWeight: 300, ...shadow }}>{page.intro}</p>
+            <p style={{ fontFamily: "var(--serif)", fontSize: "clamp(19px, 2.4vw, 24px)", lineHeight: 1.6, fontWeight: 300, ...shadow }}>{page.intro}</p>
             <div style={{ marginTop: "30px" }}>{renderCtas()}</div>
           </section>
 
@@ -181,7 +181,7 @@ export default function LandingPage({ slug }) {
                     return (
                       <Link key={id} to={`/formule/${id}`} style={{ ...glass, textDecoration: "none", color: "white", display: "block" }}>
                         <h3 style={h3Style}>{f.titre}</h3>
-                        <p style={{ fontSize: "22px", fontFamily: "serif", marginBottom: "8px" }}>{prix}</p>
+                        <p style={{ fontSize: "22px", fontFamily: "var(--serif)", marginBottom: "8px" }}>{prix}</p>
                         <p style={{ ...pStyle, fontSize: "14px" }}>{f.description}</p>
                       </Link>
                     );
@@ -197,7 +197,7 @@ export default function LandingPage({ slug }) {
               <ol style={{ ...grid(220), listStyle: "none", padding: 0 }}>
                 {page.steps.items.map((s, i) => (
                   <li key={s.t} style={glass}>
-                    <span style={{ fontFamily: "serif", fontSize: "34px", color: BEIGE, opacity: 0.8 }}>{i + 1}</span>
+                    <span style={{ fontFamily: "var(--serif)", fontSize: "34px", color: BEIGE, opacity: 0.8 }}>{i + 1}</span>
                     <h3 style={{ ...h3Style, color: "white", marginTop: "6px" }}>{s.t}</h3>
                     <p style={pStyle}>{s.d}</p>
                   </li>

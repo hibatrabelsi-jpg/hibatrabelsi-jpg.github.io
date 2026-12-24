@@ -57,7 +57,7 @@ export default function FormuleDetail({ id: formuleId, titre, prix, description,
 
         {/* Titre : entre 2rem et 3rem selon l'écran */}
         <h1 style={{ 
-          fontFamily: "serif", 
+          fontFamily: "var(--serif)", 
           fontSize: "clamp(2rem, 7vw, 3rem)", 
           marginBottom: "10px", 
           fontWeight: "300",
@@ -92,26 +92,9 @@ export default function FormuleDetail({ id: formuleId, titre, prix, description,
         </div>
 
         {lienStripe ? (
-          <a href={lienStripe} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
-            <button style={{
-              width: "100%",
-              padding: "20px",
-              borderRadius: "50px",
-              border: "none",
-              background: "#f6decd",
-              color: "#3b2a1e",
-              fontSize: "14px",
-              fontWeight: "bold",
-              letterSpacing: "2px",
-              cursor: "pointer",
-              transition: "transform 0.2s ease"
-            }}
-            onMouseOver={(e) => e.target.style.transform = "scale(1.02)"}
-            onMouseOut={(e) => e.target.style.transform = "scale(1)"}
-            >
-              RÉSERVER CETTE FORMULE
-            </button>
-          </a>
+          <motion.a href={lienStripe} target="_blank" rel="noopener noreferrer" whileHover={{ scale: 1.02 }} style={{ display: "block", textAlign: "center", padding: "20px", borderRadius: "50px", background: "#f6decd", color: "#3b2a1e", fontSize: "14px", fontWeight: "bold", letterSpacing: "2px", textDecoration: "none" }}>
+            RÉSERVER CETTE FORMULE
+          </motion.a>
         ) : (
           <Link to="/#contact" style={{ display: "block", textAlign: "center", padding: "20px", borderRadius: "50px", background: "#f6decd", color: "#3b2a1e", fontSize: "14px", fontWeight: "bold", letterSpacing: "2px", textDecoration: "none" }}>
             DEMANDER UN DEVIS

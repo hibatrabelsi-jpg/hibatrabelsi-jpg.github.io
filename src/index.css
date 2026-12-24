@@ -5,6 +5,33 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Titres : Times quand l'appareil l'a (Mac, iPhone, Windows), sinon Tinos, son jumeau libre (Android) */
+@font-face {
+  font-family: 'Hiba Serif';
+  font-style: normal;
+  font-weight: 100 500;
+  font-display: swap;
+  src: local('Times Roman'), local('Times-Roman'), local('Times New Roman'), local('TimesNewRomanPSMT'), url('./fonts/tinos-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Hiba Serif';
+  font-style: italic;
+  font-weight: 100 700;
+  font-display: swap;
+  src: local('Times Italic'), local('Times-Italic'), local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), url('./fonts/tinos-latin-400-italic.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Hiba Serif';
+  font-style: normal;
+  font-weight: 600 900;
+  font-display: swap;
+  src: local('Times Bold'), local('Times-Bold'), local('Times New Roman Bold'), local('TimesNewRomanPS-BoldMT'), url('./fonts/tinos-latin-700-normal.woff2') format('woff2');
+}
+:root { --serif: 'Hiba Serif', serif; }
+
+/* Clavier : contour visible sur l'élément sélectionné avec Tab */
+:focus-visible { outline: 2px solid #f6decd; outline-offset: 3px; }
+
 /* RESET GLOBAL */
 * {
   margin: 0;

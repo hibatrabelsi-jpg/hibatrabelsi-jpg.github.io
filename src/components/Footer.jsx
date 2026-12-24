@@ -35,25 +35,25 @@ export default function Footer() {
           <h3
             style={{
               color: 'white',
-              fontFamily: 'serif',
+              fontFamily: "var(--serif)",
               fontSize: '16px',
               marginBottom: '10px',
             }}
           >
             Hiba<span style={{ color: '#f6decd' }}>Travel</span>
           </h3>
-          <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '12px', lineHeight: '1.4', margin: 0 }}>
+          <p style={{ color: 'rgba(255, 255, 255, 0.6)', fontSize: '14px', lineHeight: '1.4', margin: 0 }}>
             Voyages sur mesure
           </p>
           <p
             style={{
               color: '#f6decd',
-              fontSize: '11px',
+              fontSize: '14px',
               marginTop: '8px',
               fontWeight: 'bold',
             }}
           >
-            hibatravelplanner@gmail.com
+            <a href="mailto:hibatravelplanner@gmail.com" style={{ color: 'inherit', textDecoration: 'none' }}>hibatravelplanner@gmail.com</a>
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export default function Footer() {
           <h4
             style={{
               color: '#f6decd',
-              fontSize: '13px',
+              fontSize: '14px',
               marginBottom: '10px',
               fontWeight: 'bold',
               margin: '0 0 10px 0'
@@ -77,13 +77,13 @@ export default function Footer() {
               margin: 0,
             }}
           >
-            <li style={{ marginBottom: '6px' }}>
+            <li style={{ marginBottom: '10px' }}>
               <Link
                 to="/#contact"
                 style={{
                   color: 'rgba(255, 255, 255, 0.7)',
                   textDecoration: 'none',
-                  fontSize: '12px',
+                  fontSize: '14px',
                 }}
                 onMouseEnter={(e) => (e.target.style.color = '#f6decd')}
                 onMouseLeave={(e) => (e.target.style.color = 'rgba(255, 255, 255, 0.8)')}
@@ -91,13 +91,13 @@ export default function Footer() {
                 Contact
               </Link>
             </li>
-            <li style={{ marginBottom: '6px' }}>
+            <li style={{ marginBottom: '10px' }}>
               <Link
                 to="/business"
                 style={{
                   color: 'rgba(255, 255, 255, 0.8)',
                   textDecoration: 'none',
-                  fontSize: '12px',
+                  fontSize: '14px',
                 }}
                 onMouseEnter={(e) => (e.target.style.color = '#f6decd')}
                 onMouseLeave={(e) => (e.target.style.color = 'rgba(255, 255, 255, 0.7)')}
@@ -106,10 +106,10 @@ export default function Footer() {
               </Link>
             </li>
             {Object.values(LANDING_PAGES).map((page) => (
-              <li key={page.slug} style={{ marginBottom: '6px' }}>
+              <li key={page.slug} style={{ marginBottom: '10px' }}>
                 <Link
                   to={`/${page.slug}`}
-                  style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none', fontSize: '12px' }}
+                  style={{ color: 'rgba(255, 255, 255, 0.8)', textDecoration: 'none', fontSize: '14px' }}
                   onMouseEnter={(e) => (e.target.style.color = '#f6decd')}
                   onMouseLeave={(e) => (e.target.style.color = 'rgba(255, 255, 255, 0.8)')}
                 >
@@ -125,7 +125,7 @@ export default function Footer() {
           <h4
             style={{
               color: '#f6decd',
-              fontSize: '13px',
+              fontSize: '14px',
               marginBottom: '10px',
               fontWeight: 'bold',
               margin: '0 0 10px 0'
@@ -140,13 +140,13 @@ export default function Footer() {
               margin: 0,
             }}
           >
-            <li style={{ marginBottom: '6px' }}>
+            <li style={{ marginBottom: '10px' }}>
               <Link
                 to="/legal"
                 style={{
                   color: 'rgba(255, 255, 255, 0.8)',
                   textDecoration: 'none',
-                  fontSize: '12px',
+                  fontSize: '14px',
                 }}
                 onMouseEnter={(e) => (e.target.style.color = '#f6decd')}
                 onMouseLeave={(e) => (e.target.style.color = 'rgba(255, 255, 255, 0.7)')}
@@ -154,13 +154,13 @@ export default function Footer() {
                 Mentions Légales
               </Link>
             </li>
-            <li style={{ marginBottom: '6px' }}>
+            <li style={{ marginBottom: '10px' }}>
               <Link
                 to="/legal"
                 style={{
                   color: 'rgba(255, 255, 255, 0.8)',
                   textDecoration: 'none',
-                  fontSize: '12px',
+                  fontSize: '14px',
                 }}
                 onMouseEnter={(e) => (e.target.style.color = '#f6decd')}
                 onMouseLeave={(e) => (e.target.style.color = 'rgba(255, 255, 255, 0.7)')}
@@ -168,7 +168,7 @@ export default function Footer() {
                 Politique de Confidentialité
               </Link>
             </li>
-            <li style={{ marginBottom: '6px' }}>
+            <li style={{ marginBottom: '10px' }}>
               <button
                 type="button"
                 onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
@@ -207,8 +207,8 @@ export default function Footer() {
           borderTop: '1px solid rgba(246, 222, 205, 0.05)',
           paddingTop: '15px',
           textAlign: 'center',
-          color: 'rgba(255, 255, 255, 0.4)',
-          fontSize: '11px',
+          color: 'rgba(255, 255, 255, 0.7)',
+          fontSize: '14px',
         }}
       >
         <p style={{ margin: 0 }}>

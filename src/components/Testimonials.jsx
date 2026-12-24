@@ -94,7 +94,7 @@ export default function Testimonials() {
   return (
     <section id="testimonials" aria-labelledby="testimonials-title" style={{ padding: "100px 0" }}>
       <div style={{ textAlign: "center", marginBottom: "40px", padding: "0 20px" }}>
-        <h2 id="testimonials-title" style={{ fontFamily: "serif", fontSize: "clamp(2.4rem, 6vw, 3.5rem)", color: "white", fontWeight: 300, textShadow: "0 4px 20px rgba(0,0,0,0.9)" }}>
+        <h2 id="testimonials-title" style={{ fontFamily: "var(--serif)", fontSize: "clamp(2.4rem, 6vw, 3.5rem)", color: "white", fontWeight: 300, textShadow: "0 4px 20px rgba(0,0,0,0.9)" }}>
           Vos <span style={{ fontStyle: "italic", color: "#f6decd" }}>Expériences</span>
         </h2>
         <p style={{ color: "#ffffff", letterSpacing: "3px", fontSize: "14px", fontWeight: "bold", marginTop: "15px", textShadow: "0 2px 8px rgba(0,0,0,0.8)" }}>
@@ -122,7 +122,7 @@ export default function Testimonials() {
             <figcaption style={{ borderTop: "1px solid rgba(246,222,205,0.2)", paddingTop: "14px" }}>
               <div style={{ fontWeight: 700, fontSize: "15px" }}>{r.name}</div>
               <div style={{ fontSize: "13px", color: "#f6decd" }}>{r.trip}</div>
-              <div style={{ fontSize: "12px", opacity: 0.7, marginTop: "2px" }}>{r.source}</div>
+              <div style={{ fontSize: "13px", opacity: 0.7, marginTop: "2px" }}>{r.source}</div>
             </figcaption>
           </figure>
         ))}
@@ -146,7 +146,7 @@ export default function Testimonials() {
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => trackEvent(ANALYTICS_EVENTS.GOOGLE_REVIEWS_CLICKED)}
-          style={{ display: "inline-block", border: "1px solid #f6decd", color: "#f6decd", padding: "18px 45px", borderRadius: "50px", fontSize: "12px", fontWeight: "bold", letterSpacing: "3px", textDecoration: "none", background: "rgba(0,0,0,0.25)" }}
+          style={{ display: "inline-block", border: "1px solid #f6decd", color: "#f6decd", padding: "18px 45px", borderRadius: "50px", fontSize: "13px", fontWeight: "bold", letterSpacing: "3px", textDecoration: "none", background: "rgba(0,0,0,0.25)" }}
         >
           VOIR TOUS LES AVIS SUR GOOGLE
         </a>

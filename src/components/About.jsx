@@ -34,7 +34,8 @@ export default function About() {
         >
           <div style={{ position: 'relative', width: '100%', height: '700px' }}>
             <img 
-              src="/moi.jpg" 
+              src="/moi-site.jpg"
+              loading="lazy"
               alt="Hiba - Travel Planner"
               style={{ 
                 width: '100%', 
@@ -55,7 +56,7 @@ export default function About() {
               color: '#3b2a1e',
               padding: '20px 32px',
               borderRadius: '25px',
-              fontFamily: 'serif',
+              fontFamily: "var(--serif)",
               fontSize: '17px',
               fontStyle: 'italic',
               boxShadow: '0 12px 35px rgba(0,0,0,0.4)',
@@ -75,12 +76,12 @@ export default function About() {
           style={{ flex: '1 1 700px' }}
         >
           <div style={glassEffect}>
-            <span style={{ color: '#e5b181', fontSize: '12px', letterSpacing: '6px', fontWeight: '700px' }}>
+            <span style={{ color: '#e5b181', fontSize: '13px', letterSpacing: '6px', fontWeight: '700px' }}>
               HIBA TRAVEL PLANNER
             </span>
             
             <h2 style={{ 
-              fontFamily: 'serif', 
+              fontFamily: "var(--serif)", 
               fontSize: '2.8rem', 
               marginTop: '20px', 
               marginBottom: '30px', 
@@ -106,13 +107,13 @@ export default function About() {
 
             <div style={{ marginTop: '50px', display: 'flex', gap: '50px', alignItems: 'center', flexWrap: 'wrap' }}>
               <div style={{ textAlign: 'center' }}>
-                <p aria-hidden="true" style={{ fontSize: '45px', fontFamily: 'serif', color: '#e5b181', margin: 0, lineHeight: '1' }}>∞</p>
-                <p style={{ fontSize: '10px', opacity: 1, letterSpacing: '2px', fontWeight: 'bold' }}>PASSION</p>
+                <p aria-hidden="true" style={{ fontSize: '45px', fontFamily: "var(--serif)", color: '#e5b181', margin: 0, lineHeight: '1' }}>∞</p>
+                <p style={{ fontSize: '12px', opacity: 1, letterSpacing: '2px', fontWeight: 'bold' }}>PASSION</p>
               </div>
               <div aria-hidden="true" style={{ width: '1px', height: '40px', background: 'rgba(255, 255, 255, 0.1)' }}></div>
               <div style={{ textAlign: 'center' }}>
-                <p aria-hidden="true" style={{ fontSize: '35px', fontFamily: 'serif', color: '#e5b181', margin: 0, lineHeight: '1' }}>0</p>
-                <p style={{ fontSize: '10px', opacity: 1, letterSpacing: '2px', fontWeight: 'bold' }}>STRESS</p>
+                <p aria-hidden="true" style={{ fontSize: '35px', fontFamily: "var(--serif)", color: '#e5b181', margin: 0, lineHeight: '1' }}>0</p>
+                <p style={{ fontSize: '12px', opacity: 1, letterSpacing: '2px', fontWeight: 'bold' }}>STRESS</p>
               </div>
 
             </div>

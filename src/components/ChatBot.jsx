@@ -208,10 +208,10 @@ export default function ChatBot() {
               borderBottom: "1px solid rgba(246,222,205,0.1)",
               background: "rgba(246,222,205,0.05)",
             }}>
-              <p style={{ margin: 0, color: "#f6decd", fontFamily: "serif", fontSize: "15px", fontWeight: "600" }}>
+              <p style={{ margin: 0, color: "#f6decd", fontFamily: "var(--serif)", fontSize: "15px", fontWeight: "600" }}>
                 Assistante Hiba Travel ✨
               </p>
-              <p style={{ margin: "2px 0 0", color: "rgba(255,255,255,0.4)", fontSize: "11px" }}>
+              <p style={{ margin: "2px 0 0", color: "rgba(255,255,255,0.7)", fontSize: "13px" }}>
                 Réponse instantanée
               </p>
             </div>
@@ -259,7 +259,7 @@ export default function ChatBot() {
                       borderRadius: "50px",
                       color: "#f6decd",
                       padding: "9px 14px",
-                      fontSize: "12px",
+                      fontSize: "13px",
                       cursor: "pointer",
                       textAlign: "left",
                       transition: "all 0.2s",

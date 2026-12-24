@@ -11,7 +11,7 @@ const glass = {
   padding: "clamp(25px, 4vw, 35px)",
   color: "white",
 };
-const h2Style = { fontFamily: "serif", fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)", fontWeight: 300, marginBottom: "30px", textShadow: "2px 4px 15px rgba(0, 0, 0, 0.9)" };
+const h2Style = { fontFamily: "var(--serif)", fontSize: "clamp(1.8rem, 4.5vw, 2.8rem)", fontWeight: 300, marginBottom: "30px", textShadow: "2px 4px 15px rgba(0, 0, 0, 0.9)" };
 const grid = (min) => ({ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(${min}px, 1fr))`, gap: "20px" });
 
 // Photos réelles du projet : la première en grand, les autres en vignettes.
@@ -24,7 +24,7 @@ function RefPhotos({ photos }) {
         <div style={{ aspectRatio: `${main.w} / ${main.h}`, overflow: "hidden", borderRadius: "16px" }}>
           <img src={main.src} alt={main.alt} width={main.w} height={main.h} loading="lazy" decoding="async" style={{ ...img, objectPosition: "top" }} />
         </div>
-        <figcaption style={{ fontSize: "12px", opacity: 0.7, marginTop: "6px" }}>{main.caption}</figcaption>
+        <figcaption style={{ fontSize: "13px", opacity: 0.7, marginTop: "6px" }}>{main.caption}</figcaption>
       </figure>
       {rest.length > 0 && (
         <div style={{ display: "grid", gridTemplateColumns: `repeat(${Math.max(rest.length, 2)}, 1fr)`, gap: "8px" }}>
@@ -33,7 +33,7 @@ function RefPhotos({ photos }) {
               <div style={{ aspectRatio: "4 / 3", overflow: "hidden", borderRadius: "12px" }}>
                 <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" style={{ ...img, borderRadius: "12px" }} />
               </div>
-              <figcaption style={{ fontSize: "11px", opacity: 0.7, marginTop: "4px" }}>{p.caption}</figcaption>
+              <figcaption style={{ fontSize: "13px", opacity: 0.7, marginTop: "4px" }}>{p.caption}</figcaption>
             </figure>
           ))}
         </div>
@@ -51,17 +51,17 @@ export default function ProReferences() {
           {PRO_REFERENCES.map((r) => (
             <article key={r.title} style={{ ...glass, display: "flex", flexDirection: "column", gap: "14px" }}>
               {r.photos && <RefPhotos photos={r.photos} />}
-              <span style={{ color: BEIGE, fontSize: "11px", letterSpacing: "2.5px", fontWeight: 700 }}>{r.tag}</span>
-              <h3 style={{ fontFamily: "serif", fontSize: "24px", fontWeight: 300, lineHeight: 1.25 }}>{r.title}</h3>
+              <span style={{ color: BEIGE, fontSize: "13px", letterSpacing: "2.5px", fontWeight: 700 }}>{r.tag}</span>
+              <h3 style={{ fontFamily: "var(--serif)", fontSize: "24px", fontWeight: 300, lineHeight: 1.25 }}>{r.title}</h3>
               <p style={{ fontSize: "14px", opacity: 0.8 }}>{r.client}</p>
               <ul style={{ paddingLeft: "20px", display: "grid", gap: "8px", fontSize: "15px", lineHeight: 1.55, fontWeight: 300 }}>
                 {r.points.map((p) => <li key={p}>{p}</li>)}
               </ul>
               {r.document && <RefPhotos photos={[r.document]} />}
               {r.quote && (
-                <blockquote style={{ margin: "auto 0 0", paddingTop: "14px", borderTop: "1px solid rgba(246,222,205,0.2)", fontFamily: "serif", fontStyle: "italic", fontSize: "17px", color: BEIGE }}>
+                <blockquote style={{ margin: "auto 0 0", paddingTop: "14px", borderTop: "1px solid rgba(246,222,205,0.2)", fontFamily: "var(--serif)", fontStyle: "italic", fontSize: "17px", color: BEIGE }}>
                   « {r.quote.text} »
-                  <footer style={{ fontFamily: "inherit", fontStyle: "normal", fontSize: "12px", color: "white", opacity: 0.75, marginTop: "6px" }}>{r.quote.author}</footer>
+                  <footer style={{ fontFamily: "inherit", fontStyle: "normal", fontSize: "13px", color: "white", opacity: 0.75, marginTop: "6px" }}>{r.quote.author}</footer>
                 </blockquote>
               )}
             </article>
@@ -74,7 +74,7 @@ export default function ProReferences() {
         <div style={grid(260)}>
           {PRO_COMMITMENTS.map((c) => (
             <div key={c.t} style={{ ...glass, borderLeft: `3px solid ${BEIGE}` }}>
-              <h3 style={{ fontFamily: "serif", fontSize: "22px", color: BEIGE, fontWeight: 300, marginBottom: "12px" }}>{c.t}</h3>
+              <h3 style={{ fontFamily: "var(--serif)", fontSize: "22px", color: BEIGE, fontWeight: 300, marginBottom: "12px" }}>{c.t}</h3>
               <p style={{ fontSize: "16px", lineHeight: 1.7, opacity: 0.92, fontWeight: 300 }}>{c.d}</p>
             </div>
           ))}

@@ -21,8 +21,8 @@ export default function B2B() {
     <section id="b2b" style={{ padding: '100px 20px', color: 'white' }}>
       <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} style={cardStyle}>
         <div>
-          <span style={{ color: '#f6decd', fontSize: '12px', letterSpacing: '3px', fontWeight: 'bold' }}>SOLUTIONS BUSINESS</span>
-          <h2 style={{ fontFamily: 'serif', fontSize: 'clamp(2rem, 5vw, 3rem)', marginTop: '10px', fontWeight: '300' }}>
+          <span style={{ color: '#f6decd', fontSize: '13px', letterSpacing: '3px', fontWeight: 'bold' }}>SOLUTIONS BUSINESS</span>
+          <h2 style={{ fontFamily: "var(--serif)", fontSize: 'clamp(2rem, 5vw, 3rem)', marginTop: '10px', fontWeight: '300' }}>
             Élevez vos <span style={{ fontStyle: 'italic', color: '#f6decd' }}>événements</span> d'entreprise
           </h2>
           <p style={{ marginTop: '25px', fontSize: '16px', opacity: 0.8, lineHeight: '1.8' }}>
@@ -33,10 +33,8 @@ export default function B2B() {
         <div style={{ textAlign: 'center', background: 'rgba(255,255,255,0.03)', padding: '30px', borderRadius: '30px', border: '1px solid rgba(255,255,255,0.05)' }}>
           <h3 style={{ fontSize: '18px', marginBottom: '20px' }}>Un projet spécifique ?</h3>
           <p style={{ fontSize: '14px', opacity: 0.7, marginBottom: '30px' }}>Séminaires, voyages CSE, incentives : découvrez l'offre dédiée aux professionnels.</p>
-          <Link to="/business" style={{ textDecoration: 'none' }}>
-            <button style={{ width: '100%', padding: '18px', borderRadius: '50px', background: '#f6decd', color: '#3b2a1e', fontWeight: 'bold', border: 'none', cursor: 'pointer' }}>
-              DÉCOUVRIR L'OFFRE ENTREPRISES
-            </button>
+          <Link to="/business" style={{ display: 'block', padding: '18px', borderRadius: '50px', background: '#f6decd', color: '#3b2a1e', fontSize: '14px', fontWeight: 'bold', textDecoration: 'none' }}>
+            DÉCOUVRIR L'OFFRE ENTREPRISES
           </Link>
         </div>
       </motion.div>
