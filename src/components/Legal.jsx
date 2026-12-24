@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 
 export default function Legal() {
   const cardStyle = {
@@ -151,7 +152,7 @@ export default function Legal() {
           <p style={textStyle}>
             Pour toute question concernant ces mentions légales ou votre confidentialité:<br/><br/>
             <strong>Email:</strong> hibatravelplanner@gmail.com<br/>
-            <strong>Formulaire de contact:</strong> <a href="/#contact" style={{ color: '#f6decd', textDecoration: 'underline' }}>Cliquez ici</a>
+            <strong>Formulaire de contact:</strong> <Link to="/#contact" style={{ color: '#f6decd', textDecoration: 'underline' }}>Cliquez ici</Link>
           </p>
         </div>
       </motion.div>

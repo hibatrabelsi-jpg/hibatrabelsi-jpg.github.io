@@ -77,7 +77,7 @@ export default function LandingPage({ slug }) {
       {page.devisType ? (
         <Link to={`/devis?type=${page.devisType}`} onClick={onCta("devis")} style={btn}>{page.cta.label}</Link>
       ) : (
-        <a href="/#contact" onClick={onCta("contact")} style={btn}>{page.cta.label}</a>
+        <Link to="/#contact" onClick={onCta("contact")} style={btn}>{page.cta.label}</Link>
       )}
       {isPro && (
         <a href={CALENDLY_URL} onClick={onCalendly} target="_blank" rel="noopener noreferrer" style={btnGhost}>RÉSERVER UN APPEL</a>

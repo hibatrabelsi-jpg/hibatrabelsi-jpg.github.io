@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { OPEN_COOKIE_SETTINGS, loadAnalytics, clearAnalyticsCookies } from '../utils/consent';
 
 /**
  * CookieBanner - RGPD Compliant Cookie Consent
@@ -15,31 +16,28 @@ export default function CookieBanner() {
     () => !localStorage.getItem(COOKIE_NAME)
   );
 
-  const enableAnalytics = () => {
-    // Load GA4 if not already loaded
-    if (window.gtag) {
-      window.gtag('consent', 'update', {
-        'analytics_storage': 'granted'
-      });
-    }
-  };
-
   useEffect(() => {
-    // If consent was given, ensure GA4 is loaded
-    if (localStorage.getItem(COOKIE_NAME) === 'accepted') {
-      enableAnalytics();
-    }
+    if (localStorage.getItem(COOKIE_NAME) === 'accepted') loadAnalytics();
+    // Efface aussi les cookies déposés sans accord par l'ancienne version du site
+    else clearAnalyticsCookies();
+
+    const reopen = () => setShowBanner(true);
+    window.addEventListener(OPEN_COOKIE_SETTINGS, reopen);
+    return () => window.removeEventListener(OPEN_COOKIE_SETTINGS, reopen);
   }, []);
 
   const handleAccept = () => {
     localStorage.setItem(COOKIE_NAME, 'accepted');
     setShowBanner(false);
-    enableAnalytics();
+    loadAnalytics();
   };
 
   const handleReject = () => {
     localStorage.setItem(COOKIE_NAME, 'rejected');
     setShowBanner(false);
+    clearAnalyticsCookies();
+    // Accord retiré en cours de visite : recharger est le seul moyen d'arrêter gtag.js
+    if (window.gtag) window.location.reload();
   };
 
   if (!showBanner) return null;
@@ -52,7 +50,7 @@ export default function CookieBanner() {
       transition={{ duration: 0.5 }}
       style={{
         position: 'fixed',
-        bottom: '24px',
+        bottom: '92px', // au-dessus du bouton de l'assistant
         right: '24px',
         maxWidth: '320px',
         zIndex: 999,

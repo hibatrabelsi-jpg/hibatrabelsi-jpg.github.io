@@ -1,14 +1,12 @@
 /**
  * Hook personnalisé pour tracker les événements Google Analytics 4
- * Utilise la variable globale 'gtag' injectée par le script GA4
+ * Utilise la variable globale 'gtag' créée après accord du visiteur (utils/consent.js)
  */
 
 export function useAnalytics() {
   const trackEvent = (eventName, eventData = {}) => {
     if (typeof window !== 'undefined' && window.gtag) {
       window.gtag('event', eventName, eventData);
-    } else {
-      console.warn(`GA4 non disponible pour tracker: ${eventName}`);
     }
   };
 

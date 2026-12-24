@@ -67,7 +67,7 @@ export default function FormuleDetail({ id: formuleId, titre, prix, description,
         </h1>
         
         <p style={{ color: "#f6decd", fontSize: "24px", fontWeight: "bold", marginBottom: "30px" }}>
-          {prix} €
+          {lienStripe ? `${prix} €` : prix}
         </p>
 
         <p style={{ 
@@ -91,26 +91,32 @@ export default function FormuleDetail({ id: formuleId, titre, prix, description,
           </ul>
         </div>
 
-        <a href={lienStripe} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
-          <button style={{
-            width: "100%",
-            padding: "20px",
-            borderRadius: "50px",
-            border: "none",
-            background: "#f6decd",
-            color: "#3b2a1e",
-            fontSize: "14px",
-            fontWeight: "bold",
-            letterSpacing: "2px",
-            cursor: "pointer",
-            transition: "transform 0.2s ease"
-          }}
-          onMouseOver={(e) => e.target.style.transform = "scale(1.02)"}
-          onMouseOut={(e) => e.target.style.transform = "scale(1)"}
-          >
-            RÉSERVER CETTE FORMULE
-          </button>
-        </a>
+        {lienStripe ? (
+          <a href={lienStripe} target="_blank" rel="noopener noreferrer" style={{ textDecoration: "none" }}>
+            <button style={{
+              width: "100%",
+              padding: "20px",
+              borderRadius: "50px",
+              border: "none",
+              background: "#f6decd",
+              color: "#3b2a1e",
+              fontSize: "14px",
+              fontWeight: "bold",
+              letterSpacing: "2px",
+              cursor: "pointer",
+              transition: "transform 0.2s ease"
+            }}
+            onMouseOver={(e) => e.target.style.transform = "scale(1.02)"}
+            onMouseOut={(e) => e.target.style.transform = "scale(1)"}
+            >
+              RÉSERVER CETTE FORMULE
+            </button>
+          </a>
+        ) : (
+          <Link to="/#contact" style={{ display: "block", textAlign: "center", padding: "20px", borderRadius: "50px", background: "#f6decd", color: "#3b2a1e", fontSize: "14px", fontWeight: "bold", letterSpacing: "2px", textDecoration: "none" }}>
+            DEMANDER UN DEVIS
+          </Link>
+        )}
       </motion.div>
     </div>
     </>

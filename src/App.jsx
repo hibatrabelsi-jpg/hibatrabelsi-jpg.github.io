@@ -26,10 +26,28 @@ import { LANDING_PAGES } from "./constants/landingPages";
 const Contact = lazy(() => import("./components/Contact"));
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    const id = hash.slice(1);
+    if (!id) {
+      window.scrollTo(0, 0);
+      return undefined;
+    }
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth" });
+      return undefined;
+    }
+    // La section n'existe pas encore : la page précédente finit sa transition, ou Contact se charge
+    const observer = new MutationObserver(() => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      observer.disconnect();
+      el.scrollIntoView();
+    });
+    observer.observe(document.getElementById("root"), { childList: true, subtree: true });
+    return () => observer.disconnect();
+  }, [pathname, hash, key]);
   return null;
 }
 

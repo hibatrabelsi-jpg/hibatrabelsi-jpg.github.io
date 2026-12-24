@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LANDING_PAGES } from '../constants/landingPages';
+import { OPEN_COOKIE_SETTINGS } from '../utils/consent';
 
 /**
  * Footer Component
@@ -77,8 +78,8 @@ export default function Footer() {
             }}
           >
             <li style={{ marginBottom: '6px' }}>
-              <a
-                href="/#contact"
+              <Link
+                to="/#contact"
                 style={{
                   color: 'rgba(255, 255, 255, 0.7)',
                   textDecoration: 'none',
@@ -88,7 +89,7 @@ export default function Footer() {
                 onMouseLeave={(e) => (e.target.style.color = 'rgba(255, 255, 255, 0.8)')}
               >
                 Contact
-              </a>
+              </Link>
             </li>
             <li style={{ marginBottom: '6px' }}>
               <Link
@@ -168,12 +169,15 @@ export default function Footer() {
               </Link>
             </li>
             <li style={{ marginBottom: '6px' }}>
-              <a
-                href="#"
-                onClick={() => localStorage.removeItem('hiba_cookie_consent')}
+              <button
+                type="button"
+                onClick={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))}
                 style={{
                   color: 'rgba(255, 255, 255, 0.8)',
-                  textDecoration: 'none',
+                  background: 'none',
+                  border: 'none',
+                  padding: 0,
+                  fontFamily: 'inherit',
                   fontSize: '14px',
                   cursor: 'pointer',
                 }}
@@ -181,7 +185,7 @@ export default function Footer() {
                 onMouseLeave={(e) => (e.target.style.color = 'rgba(255, 255, 255, 0.8)')}
               >
                 Paramètres Cookies
-              </a>
+              </button>
             </li>
           </ul>
         </div>

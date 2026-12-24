@@ -137,14 +137,14 @@ export default function ChatBot() {
     if (option.action === "contact_section") {
       setTimeout(() => {
         setOpen(false);
-        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+        navigate("/#contact");
       }, 400);
       return;
     }
     if (option.action === "formules_section") {
       setTimeout(() => {
         setOpen(false);
-        document.getElementById("formules")?.scrollIntoView({ behavior: "smooth" });
+        navigate("/#formules");
       }, 400);
       return;
     }
