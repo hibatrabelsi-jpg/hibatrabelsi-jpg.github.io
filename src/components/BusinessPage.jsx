@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { useEffect } from "react";
 import ProReferences from "./ProReferences";
+import { TEXT_ON_VIDEO } from "../constants/theme";
 
 export default function BusinessPage() {
   
@@ -11,6 +12,8 @@ export default function BusinessPage() {
       window.Calendly.initPopupWidget({
         url: 'https://calendly.com/hibatravelplanner/30min'
       });
+    } else {
+      window.open('https://calendly.com/hibatravelplanner/30min', '_blank');
     }
   };
 
@@ -37,9 +40,18 @@ export default function BusinessPage() {
     boxSizing: "border-box"
   };
 
-  const textShadowStyle = {
-    textShadow: "2px 4px 15px rgba(0, 0, 0, 0.9)" 
-  };
+  const textShadowStyle = TEXT_ON_VIDEO;
+
+  const renderCtas = (justifyContent) => (
+    <div style={{ display: "flex", flexWrap: "wrap", gap: "15px", justifyContent }}>
+      <Link to="/devis?type=seminaire" style={{ background: "#f6decd", color: "#3b2a1e", padding: "22px 50px", borderRadius: "50px", fontWeight: "800", fontSize: "14px", letterSpacing: "2px", textDecoration: "none", boxShadow: "0 10px 40px rgba(0,0,0,0.6)" }}>
+        DEMANDER UN DEVIS
+      </Link>
+      <button onClick={openCalendly} style={{ background: "rgba(0,0,0,0.3)", color: "#f6decd", padding: "22px 50px", borderRadius: "50px", border: "1px solid #f6decd", fontWeight: "800", fontSize: "14px", letterSpacing: "2px", cursor: "pointer" }}>
+        RÉSERVER UN APPEL
+      </button>
+    </div>
+  );
 
   return (
     <div style={{ minHeight: "100vh", color: "white", padding: "clamp(40px, 8vh, 100px) 20px", display: "flex", flexDirection: "column", alignItems: "center", fontFamily: "'Inter', sans-serif" }}>
@@ -79,6 +91,7 @@ export default function BusinessPage() {
           }}>
             Un collaborateur qui se sent valorisé par son entreprise est un collaborateur engagé. En déléguant l'organisation de vos moments clés, vous garantissez une expérience sans faille qui renforce la culture d'entreprise et maximise la performance collective.
           </p>
+          <div style={{ marginTop: "30px" }}>{renderCtas("flex-start")}</div>
         </section>
 
         {/* SIGNATURE */}
@@ -135,14 +148,7 @@ export default function BusinessPage() {
             Optimisez votre temps et assurez le succès de votre événement.
           </p>
           
-          <div style={{ display: "flex", flexWrap: "wrap", gap: "15px", justifyContent: "center" }}>
-            <Link to="/devis?type=seminaire" style={{ background: "#f6decd", color: "#3b2a1e", padding: "22px 50px", borderRadius: "50px", fontWeight: "800", fontSize: "14px", letterSpacing: "2px", textDecoration: "none", boxShadow: "0 10px 40px rgba(0,0,0,0.6)" }}>
-              DEMANDER UN DEVIS
-            </Link>
-            <button onClick={openCalendly} style={{ background: "rgba(0,0,0,0.3)", color: "#f6decd", padding: "22px 50px", borderRadius: "50px", border: "1px solid #f6decd", fontWeight: "800", fontSize: "14px", letterSpacing: "2px", cursor: "pointer" }}>
-              RÉSERVER UN APPEL
-            </button>
-          </div>
+          {renderCtas("center")}
         </div>
       </motion.div>
     </div>

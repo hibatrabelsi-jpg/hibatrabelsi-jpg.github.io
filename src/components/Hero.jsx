@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
+import { TEXT_ON_VIDEO } from "../constants/theme";
 
 export default function Hero() {
   const cardStyle = {
@@ -20,13 +21,14 @@ export default function Hero() {
     maskImage: "radial-gradient(ellipse at center, black 40%, transparent 95%)",
     WebkitMaskImage: "radial-gradient(ellipse at center, black 40%, transparent 95%)",
     transition: "all 0.8s ease",
-    cursor: "pointer"
+    cursor: "pointer",
+    ...TEXT_ON_VIDEO
   };
 
   return (
     <section style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '20px 0' }}>
       <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} style={{ textAlign: 'center', marginBottom: 'clamp(20px, 4vh, 60px)' }}>
-        <h1 style={{ color: 'white', fontFamily: 'serif', fontSize: 'clamp(2.2rem, 8vw, 6.5rem)', fontWeight: '300', lineHeight: '1.1', padding: '0 10px' }}>
+        <h1 style={{ color: 'white', fontFamily: 'serif', fontSize: 'clamp(2.2rem, 8vw, 6.5rem)', fontWeight: '300', lineHeight: '1.1', padding: '0 10px', ...TEXT_ON_VIDEO }}>
           L'Évasion <span style={{ fontStyle: 'italic', color: '#f6decd' }}>redéfinie.</span>
         </h1>
       </motion.div>
@@ -48,7 +50,7 @@ export default function Hero() {
             <motion.div whileHover={{ scale: 1.02, backgroundColor: "rgba(0, 0, 0, 0.4)" }} style={{ ...cardStyle, border: "1px solid rgba(246, 222, 205, 0.1)" }}>
             <span style={{ color: '#f6decd', fontSize: '10px', letterSpacing: '8px', marginBottom: '8px', fontWeight: 'bold' }}>BUSINESS</span>
             <h2 style={{ color: 'white', fontFamily: 'serif', fontSize: 'clamp(1.4rem, 5vw, 2.4rem)', fontWeight: '300', margin: 0 }}>Vos Événements Pro</h2>
-            <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: 'clamp(12px, 3vw, 14px)', marginTop: '8px' }}>Séminaires, retraites et logistique corporate haut de gamme.</p>
+            <p style={{ color: 'rgba(255,255,255,0.95)', fontSize: 'clamp(12px, 3vw, 14px)', marginTop: '8px' }}>Séminaires, retraites et logistique corporate haut de gamme.</p>
             </motion.div>
         </Link>
       </div>

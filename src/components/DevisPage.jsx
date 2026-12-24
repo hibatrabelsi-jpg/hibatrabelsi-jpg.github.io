@@ -2,14 +2,16 @@ import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import SEO from "./SEO";
 import { CALENDLY_URL } from "../constants/landingPages";
+import { TEXT_ON_VIDEO } from "../constants/theme";
 import { useAnalytics, ANALYTICS_EVENTS } from "../hooks/useAnalytics";
 
-// Formulaire de demande de devis (pros, CSE, groupes). Envoi via Formspree,
+// Formulaire de demande de devis (particuliers, pros, CSE, groupes). Envoi via Formspree,
 // même compte que le formulaire de contact de l'accueil.
 const FORMSPREE_URL = "https://formspree.io/f/mpqylnld";
 const BEIGE = "#f6decd";
 
 const TYPES = [
+  { value: "individuel", label: "Voyage individuel, en couple ou en famille" },
   { value: "seminaire", label: "Séminaire / retraite d'équipe" },
   { value: "incentive", label: "Incentive / voyage de récompense" },
   { value: "cse", label: "Voyage ou sortie CSE" },
@@ -93,8 +95,8 @@ export default function DevisPage() {
 
       <div style={{ minHeight: "100vh", color: "white", padding: "clamp(30px, 6vh, 70px) 20px 80px", display: "flex", justifyContent: "center" }}>
         <div style={{ width: "100%", maxWidth: "860px" }}>
-          <header style={{ marginBottom: "35px", textShadow: "2px 4px 15px rgba(0,0,0,0.9)" }}>
-            <span style={{ color: BEIGE, letterSpacing: "4px", fontSize: "11px", fontWeight: "bold" }}>ENTREPRISES · CSE · GROUPES</span>
+          <header style={{ marginBottom: "35px", ...TEXT_ON_VIDEO }}>
+            <span style={{ color: BEIGE, letterSpacing: "4px", fontSize: "11px", fontWeight: "bold" }}>PARTICULIERS · ENTREPRISES · CSE · GROUPES</span>
             <h1 style={{ fontFamily: "serif", fontSize: "clamp(2.2rem, 6vw, 3.8rem)", fontWeight: 300, lineHeight: 1.1, margin: "12px 0 18px" }}>
               Demander un <span style={{ fontStyle: "italic", color: BEIGE }}>devis</span>
             </h1>

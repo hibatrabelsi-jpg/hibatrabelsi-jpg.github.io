@@ -16,6 +16,7 @@ import ChatBot from "./components/ChatBot";
 import SEO from "./components/SEO";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Legal from "./components/Legal";
+import NotFound from "./components/NotFound";
 import CookieBanner from "./components/CookieBanner";
 import Footer from "./components/Footer";
 import DemoMode from "./components/DemoMode";
@@ -141,6 +142,8 @@ function AnimatedRoutes() {
         {Object.entries(detailsFormules).map(([id, info]) => (
           <Route key={id} path={`/formule/${id}`} element={<FormuleDetail id={id} {...info} />} />
         ))}
+
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </AnimatePresence>
   );

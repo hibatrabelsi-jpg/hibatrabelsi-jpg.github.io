@@ -67,6 +67,7 @@ export default function Contact() {
     const form = e.target;
     const data = new FormData(form);
 
+    setStatus("");
     setIsLoading(true);
     try {
       const response = await fetch("https://formspree.io/f/mpqylnld", {
@@ -157,10 +158,16 @@ export default function Contact() {
                 <label htmlFor="rgpd" style={{ color: 'rgba(255,255,255,0.9)', fontSize: '13px', cursor: 'pointer', ...textShadowStyle }}>J'accepte d'être recontacté pour ma demande de voyage.</label>
               </div>
 
+              {status === "ERROR" && (
+                <p role="alert" style={{ color: "#ffb4a8", fontSize: "15px", lineHeight: 1.6, marginBottom: "20px" }}>
+                  L'envoi n'a pas fonctionné, mais votre message est toujours là. Réessayez, ou écrivez-moi à{" "}
+                  <a href="mailto:hibatravelplanner@gmail.com" style={{ color: "#f6decd" }}>hibatravelplanner@gmail.com</a>.
+                </p>
+              )}
+
               <motion.button
                 type="submit"
                 disabled={isLoading}
-                aria-label="Envoyer votre message de contact à Hiba"
                 whileHover={!isLoading ? { scale: 1.02, backgroundColor: "#fff", color: "#000" } : {}}
                 style={{
                   width: "100%",
@@ -176,7 +183,7 @@ export default function Contact() {
                   opacity: isLoading ? 0.8 : 1
                 }}
               >
-                {isLoading ? "ENVOI EN COURS..." : status === "ERROR" ? "ERREUR, RÉESSAYEZ" : "ENVOYER LE MESSAGE"}
+                {isLoading ? "ENVOI EN COURS..." : "ENVOYER LE MESSAGE"}
               </motion.button>
             </form>
           </>

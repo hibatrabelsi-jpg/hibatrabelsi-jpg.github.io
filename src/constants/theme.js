@@ -20,6 +20,11 @@ export const COLORS = {
   textDisabled: 'rgba(255, 255, 255, 0.5)',
 };
 
+// Textes posés directement sur la vidéo : contour net + halo sombre, lisible même sur le ciel clair
+export const TEXT_ON_VIDEO = {
+  textShadow: '0 1px 2px rgba(20, 8, 2, 0.9), 0 2px 8px rgba(20, 8, 2, 0.75), 0 4px 28px rgba(20, 8, 2, 0.7)',
+};
+
 export const BACKGROUNDS = {
   // Glass effects
   glass_light: 'rgba(255, 255, 255, 0.15)',

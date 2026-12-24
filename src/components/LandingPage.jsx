@@ -2,7 +2,9 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import SEO from "./SEO";
 import ProReferences from "./ProReferences";
+import Testimonials from "./Testimonials";
 import { FORMULES } from "../constants/formules";
+import { TEXT_ON_VIDEO } from "../constants/theme";
 import { LANDING_PAGES, CALENDLY_URL } from "../constants/landingPages";
 import { useAnalytics, ANALYTICS_EVENTS } from "../hooks/useAnalytics";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
@@ -10,7 +12,7 @@ import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 // Page d'atterrissage SEO générique : tout le contenu vient de constants/landingPages.js
 const SITE = "https://hibatravelplanner.com";
 const BEIGE = "#f6decd";
-const shadow = { textShadow: "2px 4px 15px rgba(0, 0, 0, 0.9)" };
+const shadow = TEXT_ON_VIDEO;
 
 const glass = {
   background: "linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.4) 100%)",
@@ -144,7 +146,7 @@ export default function LandingPage({ slug }) {
             </section>
           </Reveal>
 
-          {isPro && <ProReferences />}
+          {isPro ? <ProReferences /> : <Testimonials />}
 
           {page.modes && (
             <Reveal style={sectionStyle}>
