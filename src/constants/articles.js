@@ -71,4 +71,67 @@ export const ARTICLES = [
     },
     related: ["evjf-voyage-groupe", "voyage-cse", "seminaire-entreprise"],
   },
+  {
+    slug: "evjf-new-york",
+    title: ["New York est réservé.", "Il reste tout à organiser."],
+    short: "EVJF à New York",
+    seo: {
+      title: "Organiser un EVJF à New York sans tout porter seule",
+      description: "Les billets et l'hôtel sont pris, et il reste tout à organiser ? Limousine, Harlem, adresses, budget : voici ce que j'ai pris en charge pour un EVJF à New York.",
+      keywords: "organiser un EVJF à New York, EVJF New York, organisation EVJF à l'étranger, programme EVJF New York, travel planner EVJF",
+    },
+    date: "2026-12-25",
+    cover: { src: "/images/references/new-york-statue-liberte.jpg", alt: "La statue de la Liberté au coucher du soleil, à New York", caption: "La statue de la Liberté, photo de Juliette R.", w: 1200, h: 900 },
+    intro: [
+      "Les billets sont pris. L'hôtel aussi.\nEt tout le monde vous demande :\non fait quoi ?",
+      "Vous avez dit oui parce que vous l'aimez, cette future mariée. Vous vouliez voir grand. Alors vous avez ouvert un onglet, puis dix, puis trente. Les visites, les soirées, les prix en dollars. Et le groupe WhatsApp où chacune a son avis, mais où c'est toujours vous qui cherchez.",
+      "Le plus lourd, ce n'est même pas le temps que ça prend. C'est la peur de la décevoir. Un EVJF, ça ne se refait pas.",
+      "Cette pression-là, c'est mon métier de la porter.",
+    ],
+    sections: [
+      {
+        h: "Une semaine à New York, et mille envies",
+        photo: { src: "/images/references/new-york-central-park.jpg", alt: "Vue sur Central Park et les gratte-ciel de Manhattan au coucher du soleil", caption: "Central Park vu d'en haut, photo de Juliette R.", w: 1200, h: 936 },
+        p: [
+          "En juillet 2025, Juliette et son groupe s'envolaient pour un EVJF à New York. Leurs vols et leur hôtel étaient réservés. Pour tout le reste, elles ont fait appel à moi.",
+          "Elles rêvaient d'une limousine, de gospel à Harlem, de belles adresses, de rooftops pour la vue, et de moments qui sortent de l'ordinaire. Avec un budget à respecter.",
+          "Mon rôle : transformer toutes ces envies en une semaine où elles n'auraient plus qu'à profiter.",
+        ],
+      },
+      {
+        h: "Ce qui pouvait peser, et ce que j'ai réglé",
+        list: [
+          { t: "Le budget.", d: "À New York, chaque activité se paie, et l'addition monte vite. Je leur ai trouvé un pass qui regroupait la plupart de leurs envies et leur faisait faire des économies." },
+          { t: "Les journées.", d: "Une semaine, c'est court pour une ville pareille. Je leur ai préparé un programme, jour après jour, pour voir les incontournables sans se demander chaque matin par où commencer." },
+          { t: "Le grand moment.", d: "Pour un EVJF, il en faut un dont on reparle encore au mariage. Elles voulaient une limousine dans New York : elles l'ont eue." },
+          { t: "La langue.", d: "Pour vivre Harlem et son gospel sans rien perdre, je leur ai réservé une visite en français, dès le lendemain de leur arrivée." },
+          { t: "Les « on va où ? ».", d: "Restaurants, brunchs, cafés, rooftops : tout était dans leur carnet, classé par quartier. Où qu'elles soient, elles avaient une adresse." },
+        ],
+        document: { src: "/images/references/new-york-carnet.jpg", alt: "Couverture du carnet de voyage New York : avenue bordée d'immeubles et taxis jaunes", caption: "La couverture du carnet de voyage remis au groupe", w: 1100, h: 910 },
+      },
+      {
+        h: "Des souvenirs, pas seulement des visites",
+        photo: { src: "/images/references/new-york-pont-brooklyn.jpg", alt: "Le pont de Brooklyn illuminé la nuit devant les gratte-ciel de Manhattan", caption: "Le pont de Brooklyn, photo de Juliette R.", w: 1200, h: 900 },
+        p: [
+          "Le pont de Brooklyn avec les gratte-ciel derrière. Le coucher de soleil sur Manhattan. Un dîner festif, un autre avec du jazz en direct. Dans leur carnet, j'ai mis des moments à vivre ensemble, autour de la mariée.",
+          "Et pour en garder une trace, je leur ai conseillé une photographe francophone et les plus beaux endroits où poser.",
+        ],
+      },
+      {
+        h: "Et vous, dans tout ça ?",
+        p: [
+          "Quand je porte l'organisation, vous n'êtes plus celle qui vérifie l'heure pendant que les autres rient. Vous êtes avec la mariée.",
+          "Et si une question se pose une fois là-bas, vous m'écrivez. Même à New York.",
+        ],
+      },
+    ],
+    review: "Juliette R.",
+    cta: {
+      title: "Vous organisez pour la mariée ?",
+      text: "Même si les billets sont déjà pris, je peux prendre la suite. Dites-moi où vous partez, quand, et combien vous êtes.",
+      label: "DEMANDER UN DEVIS",
+      to: "/devis",
+    },
+    related: ["evjf-voyage-groupe", "travel-planner"],
+  },
 ];

@@ -6,6 +6,7 @@ import Testimonials from "./Testimonials";
 import { FORMULES } from "../constants/formules";
 import { TEXT_ON_VIDEO } from "../constants/theme";
 import { LANDING_PAGES, CALENDLY_URL } from "../constants/landingPages";
+import { ARTICLES } from "../constants/articles";
 import { useAnalytics, ANALYTICS_EVENTS } from "../hooks/useAnalytics";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 
@@ -247,6 +248,9 @@ export default function LandingPage({ slug }) {
                 {i > 0 && " · "}
                 <Link to={`/${r}`} style={{ color: BEIGE }}>{LANDING_PAGES[r].navLabel}</Link>
               </span>
+            ))}
+            {ARTICLES.filter((x) => x.related.includes(page.slug)).map((x) => (
+              <span key={x.slug}> · <Link to={`/blog/${x.slug}`} style={{ color: BEIGE }}>{x.short}</Link></span>
             ))}
             {isPro && <> · <Link to="/business" style={{ color: BEIGE }}>Offre entreprises</Link></>}
           </nav>

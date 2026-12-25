@@ -93,7 +93,7 @@ export default function Article({ article }) {
 
             {review && (
               <section style={{ marginTop: "48px" }}>
-                <h2 style={h2Style}>Ce qu'en dit Mariama</h2>
+                <h2 style={h2Style}>Ce qu'en dit {review.name.split(" ")[0]}</h2>
                 <blockquote style={{ ...pStyle, whiteSpace: "pre-line" }}>{`«\u00a0${review.text.replace(/ ([!?])/g, "\u00a0$1")}\u00a0»`}</blockquote>
                 <p style={{ fontSize: "14px", opacity: 0.8 }}>{review.name} · {review.source}</p>
               </section>
