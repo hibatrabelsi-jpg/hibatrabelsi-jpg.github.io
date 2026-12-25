@@ -95,6 +95,13 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+  <!-- Blog -->
+  <url>
+    <loc>https://hibatravelplanner.com/blog/week-end-randonnee-suisse-groupe</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <!-- Page Mentions légales -->
   <url>
     <loc>https://hibatravelplanner.com/legal</loc>

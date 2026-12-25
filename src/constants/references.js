@@ -13,6 +13,7 @@ export const PRO_REFERENCES = [
       "Programme et activités dans la région de Kandersteg",
       "Disponible pendant tout le séjour",
     ],
+    article: "/blog/week-end-randonnee-suisse-groupe",
     quote: { text: "On ne se sent jamais abandonnée, et ça change tout.", author: "Mariama T., avis Google" },
     // Photos jointes par la cliente à son avis Google
     photos: [

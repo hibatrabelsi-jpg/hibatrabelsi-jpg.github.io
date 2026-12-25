@@ -17,11 +17,13 @@ import SEO from "./components/SEO";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Legal from "./components/Legal";
 import NotFound from "./components/NotFound";
+import Article from "./components/Article";
 import CookieBanner from "./components/CookieBanner";
 import Footer from "./components/Footer";
 import DemoMode from "./components/DemoMode";
 import { FORMULES } from "./constants/formules";
 import { LANDING_PAGES } from "./constants/landingPages";
+import { ARTICLES } from "./constants/articles";
 
 // Lazy-load Contact component pour optimiser les performances
 const Contact = lazy(() => import("./components/Contact"));
@@ -141,6 +143,17 @@ function AnimatedRoutes() {
 
         {Object.entries(detailsFormules).map(([id, info]) => (
           <Route key={id} path={`/formule/${id}`} element={<FormuleDetail id={id} {...info} />} />
+        ))}
+
+        {/* Blog (contenu dans constants/articles.js) */}
+        {ARTICLES.map((a) => (
+          <Route key={a.slug} path={`/blog/${a.slug}`} element={
+            <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.8 }}>
+              <main id="main-content">
+                <Article article={a} />
+              </main>
+            </motion.div>
+          } />
         ))}
 
         <Route path="*" element={<NotFound />} />

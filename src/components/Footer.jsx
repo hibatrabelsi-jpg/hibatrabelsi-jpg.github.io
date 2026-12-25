@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LANDING_PAGES } from '../constants/landingPages';
+import { ARTICLES } from '../constants/articles';
 import { OPEN_COOKIE_SETTINGS } from '../utils/consent';
 
 /**
@@ -105,7 +106,7 @@ export default function Footer() {
                 B2B / Business
               </Link>
             </li>
-            {Object.values(LANDING_PAGES).map((page) => (
+            {[...Object.values(LANDING_PAGES), ...ARTICLES.map((x) => ({ slug: `blog/${x.slug}`, navLabel: x.short }))].map((page) => (
               <li key={page.slug} style={{ marginBottom: '10px' }}>
                 <Link
                   to={`/${page.slug}`}

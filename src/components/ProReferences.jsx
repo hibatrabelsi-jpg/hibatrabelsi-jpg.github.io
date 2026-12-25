@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { PRO_REFERENCES, PRO_COMMITMENTS } from "../constants/references";
 
 // Bloc de preuves pour les acheteurs pro : projets réels + engagements.
@@ -58,6 +59,7 @@ export default function ProReferences() {
                 {r.points.map((p) => <li key={p}>{p}</li>)}
               </ul>
               {r.document && <RefPhotos photos={[r.document]} />}
+              {r.article && <Link to={r.article} style={{ color: BEIGE, fontSize: "15px" }}>Voir ce que j'ai pris en charge</Link>}
               {r.quote && (
                 <blockquote style={{ margin: "auto 0 0", paddingTop: "14px", borderTop: "1px solid rgba(246,222,205,0.2)", fontFamily: "var(--serif)", fontStyle: "italic", fontSize: "17px", color: BEIGE }}>
                   « {r.quote.text} »
